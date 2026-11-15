@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write   # lets the build save the APK to the 'apk' branch
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -45,3 +48,14 @@ jobs:
         with:
           name: JothidaMalar-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Save APK to the 'apk' branch (easy download from GitHub on a phone)
+        run: |
+          mkdir apk-out
+          cp android/app/build/outputs/apk/debug/app-debug.apk apk-out/JothidaMalar.apk
+          cd apk-out
+          printf 'Jothida Malar test APK built from commit %s\nOpen JothidaMalar.apk and tap "View raw" / download to install.\n' "${GITHUB_SHA::7}" > README.md
+          git init -q -b apk
+          git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Test APK from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
