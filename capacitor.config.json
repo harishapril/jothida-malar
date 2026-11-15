@@ -1,0 +1,6 @@
+{
+  "appId": "com.jothidamalar.app",
+  "appName": "Jothida Malar",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

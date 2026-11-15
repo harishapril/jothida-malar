@@ -1,0 +1,142 @@
+JOTHIDA MALAR – GOOGLE PLAY STORE LISTING (copy and paste)
+==========================================================
+
+---------------------------- ENGLISH (default language: English (United Kingdom) – en-GB, or English (United States)) ----------------------------
+
+App name (max 30):
+Jothida Malar – ஜோதிட மலர்
+
+App ID (package name, fixed forever once published):
+com.jothidamalar.app
+
+Short description (max 80):
+Tamil jathagam, panchangam, calendar, muhurtham, porutham & daily rasi palan
+
+Full description (max 4000):
+Jothida Malar is a free, open-source Tamil and English jathagam (horoscope) app. Enter the name, date, time and place of birth to get a complete South Indian horoscope with predictions for every stage of life. Everything works offline.
+
+WHAT YOU GET
+• Rasi and Navamsa charts in South Indian style, with a full planet table
+• Birth panchangam: star, pada, tithi, yogam, karanam, Tamil year and month
+• Vimshottari dasa, bhukti and antaram, with predictions for each period
+• Predictions for 12 life areas: career, wealth, marriage, children, education, health, property, travel and more
+• Likely periods for marriage, children, job growth, property, foreign travel and higher studies
+• Guru, Sani and Rahu–Ketu peyarchi palan, combined with the dasa-bhukti running at the time
+• Ezharai Sani, Ashtama Sani, Ardhashtama and Kandaka Sani periods
+• Yogas and doshas, including Chevvai dosham and Kala Sarpa dosham
+• Year-by-year predictions for the whole life
+• Remedies: Navagraha temples, mantras and simple practices
+• 10-porutham marriage matching, with a report for the couple
+• Download the full report as a PDF or web page and share it on WhatsApp
+
+DAILY TOOLS (tap the home wheel)
+• Today's panchangam with Rahu kalam, Yamagandam, Kuligai and Abhijit
+• Tamil and English calendar with festivals and vratham days (Pournami, Amavasai, Ekadasi, Pradosham, Sashti, Sankatahara Chaturthi, Karthigai, Deepavali, Pongal and more), coloured by tarabalam for your star
+• Today's rasi palan, yearly rasi palan and Guru, Sani, Rahu–Ketu peyarchi palan for every rasi
+• Chandrashtama days for the next three months
+• Muhurtham finder for marriage, house-warming, new business, travel and vehicle purchase
+• Baby name letters by star and pada, and find your star from the date of birth
+• Name palan and numerology, with harmony between the name and the date of birth
+• Palmistry (kairegai) from your palm photo: offline guided reading, or optional online AI reading
+• Navagraha and 27-star guides
+• Tap any box in the rasi chart to read about that house
+
+ACCURATE CALCULATIONS
+Lahiri ayanamsa and precise astronomical planet positions, checked against Swiss Ephemeris. Historical Indian time zones are handled automatically. Places across Tamil Nadu, India and the Tamil diaspora are built in, and any other village is suggested as you type (Place, District, State).
+
+TWO LANGUAGES
+Menus in Tamil or English, plus a separate prediction language for each person, so you can read a horoscope in the language the family prefers.
+
+PRIVATE
+No account, no ads, no tracking. Horoscopes are saved only on your phone. A palm photo is sent online only if you choose the online palm reading.
+
+Predictions follow traditional Jyotish rules and describe tendencies and timing, not certainties. Please use them as guidance.
+
+Open source under the GNU GPL-3.0 licence.
+
+What's new / release notes:
+<en-GB>
+First release: horoscope, dasa-bhukti, peyarchi palan, porutham, panchangam, Tamil calendar with festivals, muhurtham finder, rasi palan, baby names, name palan, palmistry and PDF reports – in Tamil and English.
+</en-GB>
+
+---------------------------- TAMIL – ta-IN (add as a translation: Store presence > Main store listing > Manage translations > Add your own translations > Tamil) ----------------------------
+
+App name (max 30):
+ஜோதிட மலர் – Jothida Malar
+
+Short description (max 80):
+ஜாதகம், பஞ்சாங்கம், நாட்காட்டி, முகூர்த்தம், பொருத்தம், ராசி பலன்
+
+Full description (max 4000):
+ஜோதிட மலர் ஒரு இலவச, திறந்த மூல தமிழ்–ஆங்கில ஜாதகச் செயலி. பெயர், பிறந்த தேதி, நேரம், ஊர் ஆகியவற்றை உள்ளிட்டால் முழுமையான தென்னிந்திய ஜாதகமும் வாழ்க்கையின் ஒவ்வொரு காலத்துக்குமான பலன்களும் கிடைக்கும். இணையம் இல்லாமலேயே செயல்படும்.
+
+உங்களுக்குக் கிடைப்பவை
+• தென்னிந்திய முறையில் ராசி, நவாம்ச கட்டங்கள், கிரக நிலை அட்டவணை
+• பிறப்பு பஞ்சாங்கம்: நட்சத்திரம், பாதம், திதி, யோகம், கரணம், தமிழ் வருடம், மாதம்
+• விம்சோத்தரி தசை, புக்தி, அந்தரம் – ஒவ்வொரு காலத்துக்கும் பலன்கள்
+• 12 வாழ்க்கைப் பகுதிகளுக்கான பலன்கள்: தொழில், செல்வம், திருமணம், குழந்தைகள், கல்வி, உடல்நலம், சொத்து, பயணம் மற்றும் பல
+• திருமணம், குழந்தைப் பேறு, வேலை உயர்வு, சொத்து, வெளிநாடு, உயர்கல்விக்கான சாதகமான காலங்கள்
+• குரு, சனி, ராகு–கேது பெயர்ச்சி பலன்கள் – அக்காலத் தசா புக்தியுடன் இணைத்து
+• ஏழரைச் சனி, அஷ்டமச் சனி, அர்த்தாஷ்டமச் சனி, கண்டகச் சனி காலங்கள்
+• யோகங்கள், தோஷங்கள் – செவ்வாய் தோஷம், கால சர்ப்ப தோஷம் உட்பட
+• வாழ்நாள் முழுவதற்குமான ஆண்டுவாரிப் பலன்கள்
+• பரிகாரங்கள்: நவக்கிரகத் திருத்தலங்கள், மந்திரங்கள், எளிய வழிபாடுகள்
+• தசவித திருமணப் பொருத்தம் – இருவருக்குமான அறிக்கையுடன்
+• முழு அறிக்கையை PDF அல்லது இணையப் பக்கமாகப் பதிவிறக்கி WhatsApp-இல் பகிரலாம்
+
+தினசரி வசதிகள் (முகப்புச் சக்கரத்தில் தொடவும்)
+• இன்றைய பஞ்சாங்கம் – ராகு காலம், எமகண்டம், குளிகை, அபிஜித்
+• தமிழ், ஆங்கில நாட்காட்டி – விழாக்கள், விரத நாட்கள் (பௌர்ணமி, அமாவாசை, ஏகாதசி, பிரதோஷம், சஷ்டி, சங்கடஹர சதுர்த்தி, கார்த்திகை, தீபாவளி, பொங்கல் மற்றும் பல), உங்கள் நட்சத்திரத்துக்கான தாரா பலத்துடன்
+• இன்றைய ராசி பலன், ஆண்டு ராசி பலன், ஒவ்வொரு ராசிக்கும் குரு, சனி, ராகு–கேது பெயர்ச்சி பலன்
+• அடுத்த மூன்று மாதங்களுக்கான சந்திராஷ்டம நாட்கள்
+• முகூர்த்தம்: திருமணம், கிரகப் பிரவேசம், புதிய தொழில், பயணம், வாகனம் வாங்குதல்
+• நட்சத்திர பாதப்படி குழந்தை பெயர் எழுத்துகள்; பிறந்த தேதியிலிருந்து நட்சத்திரம் அறிதல்
+• பெயர் பலன், எண் கணிதம் – பெயருக்கும் பிறந்த தேதிக்குமான பொருத்தம்
+• உள்ளங்கைப் புகைப்படத்திலிருந்து கைரேகை பலன்: ஆஃப்லைன் வழிகாட்டல் அல்லது விருப்பமான ஆன்லைன் AI முறை
+• நவக்கிரக, 27 நட்சத்திர விளக்கங்கள்
+• ராசி கட்டத்தில் எந்தக் கட்டத்தைத் தொட்டாலும் அந்த பாவத்தின் பலன்
+
+துல்லியமான கணிதம்
+லஹிரி அயனாம்சம், துல்லியமான வானியல் கிரக நிலைகள் (Swiss Ephemeris உடன் சரிபார்க்கப்பட்டவை). பழைய இந்திய நேர மண்டலங்கள் தானாகக் கணக்கிடப்படும். தமிழ்நாடு, இந்தியா, வெளிநாட்டுத் தமிழர் வாழும் ஊர்கள் உள்ளன; பிற கிராமங்களும் தட்டச்சு செய்யும்போதே (ஊர், மாவட்டம், மாநிலம்) காட்டப்படும்.
+
+இரு மொழிகள்
+மெனுக்கள் தமிழ் அல்லது ஆங்கிலத்தில்; ஒவ்வொரு ஜாதகருக்கும் தனியாகப் பலன் மொழியைத் தேர்வு செய்யலாம்.
+
+தனியுரிமை
+கணக்கு இல்லை, விளம்பரம் இல்லை, கண்காணிப்பு இல்லை. ஜாதகங்கள் உங்கள் கைபேசியில் மட்டுமே சேமிக்கப்படும்.
+
+பலன்கள் பாரம்பரிய ஜோதிட விதிகளின்படி போக்குகளையும் காலங்களையும் சுட்டுகின்றன; உறுதியான முடிவுகள் அல்ல. வழிகாட்டியாகப் பயன்படுத்தவும்.
+
+GNU GPL-3.0 உரிமத்தின் கீழ் திறந்த மூலச் செயலி.
+
+What's new / release notes:
+<ta-IN>
+முதல் வெளியீடு: ஜாதகம், தசா புக்தி, பெயர்ச்சி பலன், பொருத்தம், பஞ்சாங்கம், விழாக்களுடன் தமிழ் நாட்காட்டி, முகூர்த்தம், ராசி பலன், குழந்தை பெயர், பெயர் பலன், கைரேகை, PDF அறிக்கை – தமிழ், ஆங்கிலத்தில்.
+</ta-IN>
+
+---------------------------- OTHER STORE SETTINGS ----------------------------
+App category:   Lifestyle
+Tags:           Astrology / Lifestyle (choose the closest offered)
+Contact email:  your own email address (shown publicly on the store page)
+Website:        https://YOUR-GITHUB-NAME.github.io/jothida-malar/
+Privacy policy: https://YOUR-GITHUB-NAME.github.io/jothida-malar/privacy-policy.html
+
+Graphics (in the 'graphics' folder):
+  App icon:         playstore-icon-512.png  (512 x 512, PNG)
+  Feature graphic:  feature-graphic-1024x500.png  (1024 x 500)
+  Phone screenshots (upload 4–8, 1080 x 1920): screenshots/en-*.png for English, screenshots/ta-*.png for Tamil
+
+---------------------------- DATA SAFETY FORM (Play Console > App content > Data safety) ----------------------------
+Does your app collect or share any of the required user data types?  Yes
+Is all of the user data collected by your app encrypted in transit?   Yes
+Do you provide a way for users to request that their data is deleted?  Yes (nothing is kept on a server; on-device data is cleared with "Start again" / uninstall)
+
+Data type:  Photos and videos > Photos
+  Collected: Yes          Shared: No (sent only to a service provider that processes it for the app)
+  Processed ephemerally: Yes (not stored)
+  Required or optional: Optional (only when the user chooses the online palm reading)
+  Purpose: App functionality
+
+App activity > Other user-generated content (place names typed for the online place search):
+  Collected: Yes, processed ephemerally, optional, purpose: App functionality
+  (If you leave online palm reading switched off — PALM_ONLINE_URL empty — answer only this place-search item.)

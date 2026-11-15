@@ -1,0 +1,75 @@
+name: Build release for Play Store
+
+# Run it from the Actions tab: "Build release for Play Store" -> "Run workflow".
+# Needs four repository secrets (Settings -> Secrets and variables -> Actions):
+#   RK_KEYSTORE_BASE64, RK_KEYSTORE_PASSWORD, RK_KEY_ALIAS, RK_KEY_PASSWORD
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check signing secrets are set
+        env:
+          KS: ${{ secrets.RK_KEYSTORE_BASE64 }}
+          PW: ${{ secrets.RK_KEYSTORE_PASSWORD }}
+          AL: ${{ secrets.RK_KEY_ALIAS }}
+          KP: ${{ secrets.RK_KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$KS" ] && missing="$missing RK_KEYSTORE_BASE64"
+          [ -z "$PW" ] && missing="$missing RK_KEYSTORE_PASSWORD"
+          [ -z "$AL" ] && missing="$missing RK_KEY_ALIAS"
+          [ -z "$KP" ] && missing="$missing RK_KEY_PASSWORD"
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install packages
+        run: npm ci || npm install
+
+      - name: Test astrology engine
+        run: npm test
+
+      - name: Build web app and Android project
+        run: npm run android
+
+      - name: Restore signing key
+        run: echo "${{ secrets.RK_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload-key.jks"
+
+      - name: Build signed AAB and APK
+        working-directory: android
+        env:
+          RK_KEYSTORE_PATH: ${{ runner.temp }}/upload-key.jks
+          RK_KEYSTORE_PASSWORD: ${{ secrets.RK_KEYSTORE_PASSWORD }}
+          RK_KEY_ALIAS: ${{ secrets.RK_KEY_ALIAS }}
+          RK_KEY_PASSWORD: ${{ secrets.RK_KEY_PASSWORD }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease --no-daemon
+
+      - name: Collect files
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/bundle/release/app-release.aab out/JothidaMalar-release.aab
+          cp android/app/build/outputs/apk/release/app-release.apk out/JothidaMalar-release.apk
+          rm -f "$RUNNER_TEMP/upload-key.jks"
+
+      - name: Upload AAB (for Play Store) and APK (for direct install)
+        uses: actions/upload-artifact@v4
+        with:
+          name: JothidaMalar-release-${{ github.run_number }}
+          path: out/
