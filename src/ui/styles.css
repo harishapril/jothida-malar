@@ -348,38 +348,11 @@ select { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line
 .lt.on { background: #f3d58f; border-color: var(--gold); }
 .chk { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
 .chk input { width: auto; }
-/* palmistry */
-.palm-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start; }
-.palm-svg { width: 100%; height: auto; display: block; }
-.pl-t { font-size: 11px; font-weight: 600; font-family: var(--sans); }
-.palm-photo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.palm-photo img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
-.small-btn { font-size: .82rem; padding: 8px 10px; }
-.palm-tabs button.on { background: var(--pc, var(--maroon)); color: #fff; }
-.opts { display: flex; flex-direction: column; gap: 6px; }
-.opt { text-align: left; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fffaf0; color: var(--ink); cursor: pointer; }
-.opt.on { background: #f3d58f; border-color: var(--gold); font-weight: 600; }
-/* palm photo view */
-.pv-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-bottom: 8px; }
-.pv-box { position: relative; overflow: hidden; border-radius: 12px; background: #2b1d14; cursor: zoom-in; max-height: 70vh; }
-.pv-box img { display: block; width: 100%; height: auto; transition: opacity .2s; }
-.pv-box.zoom { overflow: auto; cursor: zoom-out; }
-.pv-box.zoom img { width: 220%; max-width: none; }
-.pv-guide { position: absolute; top: 6px; right: 6px; width: 28%; background: rgba(255, 253, 247, .92); border-radius: 10px; padding: 2px; box-shadow: var(--shadow); pointer-events: none; }
-.pdots { display: flex; justify-content: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-.pdots button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--pc, var(--gold)); background: #fffaf0; padding: 0; cursor: pointer; font-size: .7rem; line-height: 1; color: var(--maroon); }
-.pdots button.done { background: var(--pc, var(--gold)); }
-.pdots button.on { transform: scale(1.3); box-shadow: 0 0 0 3px rgba(201, 138, 18, .35); }
-.pdots button.rep { border-color: var(--maroon); }
-.palm-q .dl-row { margin-top: 10px; }
 .btn[disabled] { opacity: .45; }
 /* grouped tabs (Rasi Palan / Nakshatram / Panchangam) */
 .gtabs { margin: 10px 0 4px; }
 .gtabs a { flex: 0 0 auto; text-decoration: none; padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-weight: 600; white-space: nowrap; font-size: .9rem; }
 .gtabs a.on { background: var(--maroon); color: #fff; border-color: var(--maroon); }
-.palm-choice { text-align: center; display: grid; gap: 8px; }
-.palm-choice .pc-ic { font-size: 3rem; line-height: 1; }
-.palm-choice .btn[disabled] { opacity: .45; }
 .ai-box .pill { margin-left: 0; }
 .cchip { display: inline-block; font-size: .68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; vertical-align: middle; font-family: var(--sans); }
 .cchip.c-high { background: var(--good-bg); color: var(--good); } .cchip.c-medium { background: var(--mid-bg); color: var(--mid); } .cchip.c-low { background: var(--bad-bg); color: var(--bad); }

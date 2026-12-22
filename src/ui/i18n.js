@@ -141,7 +141,7 @@ export const S = {
   houseTapClose: ['Close', 'மூடு'],
   // ---- 1.4.0 features
   calTile: ['Calendar', 'நாட்காட்டி'], muhurthaTile: ['Muhurtham', 'முகூர்த்தம்'], babyTile: ['Baby name letters', 'குழந்தை பெயர் எழுத்துகள்'],
-  findStarTile: ['Find your star', 'நட்சத்திரம் அறிய'], yearlyTile: ['Yearly Rasi Palan', 'ஆண்டு ராசி பலன்'], palmTile: ['Palmistry', 'கைரேகை'],
+  findStarTile: ['Find your star', 'நட்சத்திரம் அறிய'], yearlyTile: ['Yearly Rasi Palan', 'ஆண்டு ராசி பலன்'],
   namePalanTile: ['Name palan & numerology', 'பெயர் பலன் & எண் கணிதம்'],
   babyNote: ['These are the traditional starting sounds (Avakahada chakra). Families also choose names by deity or elders\' names — both are fine.', 'இவை பாரம்பரியமான பெயர் தொடக்க எழுத்துகள் (அவகஹடா சக்கரம்). குலதெய்வம், பெரியோர் பெயர் வைக்கும் வழக்கமும் உண்டு — இரண்டும் சரியே.'],
   yearlyNote: ['General outlook for the Moon sign from Guru, Sani and Rahu transits. Your own dasa-bhukti decides the final result.', 'குரு, சனி, ராகு சஞ்சாரங்களைக் கொண்ட ராசிக்கான பொதுப் பலன். இறுதிப் பலனை உங்கள் தசா புக்தி தீர்மானிக்கும்.'],

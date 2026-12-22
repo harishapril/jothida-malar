@@ -1,12 +1,11 @@
 {
   "name": "jothida-malar",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Rasi Kattam - offline Tamil/English Vedic astrology app",
   "main": "index.js",
   "scripts": {
     "build": "node build.mjs",
     "test": "node tests/run.mjs",
-    "worker": "node scripts/build-worker.mjs",
     "android": "node build.mjs && (test -d android || npx cap add android) && npx capacitor-assets generate --android --iconBackgroundColor \"#7c1d1d\" --splashBackgroundColor \"#f8f1e3\" && node scripts/android-post.mjs && npx cap sync android",
     "windows": "node build.mjs && cd windows && makensis installer.nsi"
   },

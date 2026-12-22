@@ -1,4 +1,4 @@
-// Palmistry (guided reading) and Name palan (numerology of the name).
+// Name palan (numerology of the name).
 import { S } from './i18n.js';
 import { esc } from './views.js';
 import { PLANET } from '../data/names.js';
@@ -6,42 +6,6 @@ import { PLANET_INFO } from '../data/content.js';
 import { relation } from '../engine/consts.js';
 
 const t = (k, l) => S[k][l];
-
-// ================================================================ PALMISTRY
-import { PALM } from '../data/palm.js';
-export { PALM };
-
-/** A schematic right palm with the main lines drawn in their colours. `hi` = section key to highlight. */
-export function palmSVG(hi, ul, mirror = false) {
-  const c = Object.fromEntries(PALM.map((s) => [s.key, s.colour]));
-  const whole = hi === 'shape' || hi === 'mount';
-  const op = (k) => (hi && !whole && hi !== k ? 0.22 : whole ? 0.5 : 1);
-  const w = (k) => (hi === k ? 5 : 3.2);
-  const lbl = (x, y, txt, k) => `<text x="${x}" y="${y}" class="pl-t" fill="${c[k]}" opacity="${op(k)}">${txt}</text>`;
-  const N = (k) => PALM.find((s) => s.key === k).title[ul].split(' (')[0];
-  return `<svg viewBox="0 0 300 380" class="palm-svg" role="img" aria-label="${ul ? 'கைரேகை வரைபடம்' : 'Palm diagram'}"><g${mirror ? ' transform="translate(300,0) scale(-1,1)"' : ''}>
-    <path stroke-width="${hi === 'shape' ? 4 : 2}" d="M70 360 C60 300 52 250 55 205 L40 120 C36 100 60 92 66 112 L84 180 L82 70 C82 48 108 48 108 70 L112 165 L120 50 C121 26 148 27 147 52 L144 165 L160 62 C163 40 189 44 186 66 L174 175 L200 110 C208 92 232 100 225 122 L196 235 C188 290 196 330 200 360 Z" fill="#fbe9d4" stroke="#c9a46a"/>
-    <path d="M207 268 C230 225 262 205 280 192 C284 214 270 250 235 290 Z" fill="#fbe9d4" stroke="#c9a46a" stroke-width="2" transform="translate(-6,-8)"/>
-    <path d="M190 262 C170 270 135 300 132 356" stroke="${c.life}" stroke-width="${w('life')}" fill="none" stroke-linecap="round" opacity="${op('life')}"/>
-    <path d="M60 192 C95 180 140 178 186 196" stroke="${c.heart}" stroke-width="${w('heart')}" fill="none" stroke-linecap="round" opacity="${op('heart')}"/>
-    <path d="M190 236 C150 230 110 236 70 262" stroke="${c.head}" stroke-width="${w('head')}" fill="none" stroke-linecap="round" opacity="${op('head')}"/>
-    <path d="M118 356 C120 300 124 240 128 176" stroke="${c.fate}" stroke-width="${w('fate')}" fill="none" stroke-linecap="round" opacity="${op('fate')}"/>
-    <path d="M100 300 C98 260 96 220 94 180" stroke="${c.sun}" stroke-width="${w('sun')}" fill="none" stroke-linecap="round" stroke-dasharray="${hi === 'sun' ? '0' : '6 4'}" opacity="${op('sun')}"/>
-    <path d="M57 150 L72 152 M56 160 L70 161" stroke="${c.marriage}" stroke-width="${w('marriage')}" stroke-linecap="round" opacity="${op('marriage')}"/>
-    ${hi === 'mount' ? `<g fill="${c.mount}" opacity=".85" font-size="11" font-weight="700">
-      <circle cx="166" cy="170" r="7"/><circle cx="133" cy="162" r="7"/><circle cx="98" cy="166" r="7"/><circle cx="72" cy="172" r="7"/>
-      <circle cx="165" cy="315" r="9"/><circle cx="82" cy="318" r="9"/><circle cx="74" cy="232" r="7"/><circle cx="190" cy="212" r="7"/></g>` : ''}
-    </g>${hi && !whole ? `<text x="150" y="16" text-anchor="middle" class="pl-t" fill="${c[hi]}">${N(hi)}</text>` : ''}
-  </svg>`;
-}
-
-export function palmReadingHTML(sel, ul, pl) {
-  const picked = PALM.filter((s) => sel[s.key] !== undefined);
-  if (!picked.length) return '';
-  return `<section class="card"><h3>${ul ? 'உங்கள் கைரேகைப் பலன்' : 'Your palm reading'}</h3>
-    ${picked.map((s) => { const o = s.opts[sel[s.key]]; return `<div class="yoga" style="border-left:4px solid ${s.colour}"><h4>${s.title[ul]}: ${o[0][ul]}</h4><p>${esc(o[1][pl])}</p></div>`; }).join('')}
-    <p class="muted small">${ul ? 'கைரேகை ஒரு பாரம்பரியக் கலை; இது ஆர்வத்துக்கும் வழிகாட்டலுக்கும் மட்டுமே. ஆண்கள் வலது கை, பெண்கள் இடது கை பார்ப்பது வழக்கம் (சிலர் வலது கையையே பார்ப்பர்).' : 'Palmistry is a traditional art — this is for interest and guidance only. Traditionally the right hand is read for men and the left for women (many read the right hand for everyone).'}</p></section>`;
-}
 
 // ================================================================ NAME PALAN
 const CHALDEAN = { a: 1, i: 1, j: 1, q: 1, y: 1, b: 2, k: 2, r: 2, c: 3, g: 3, l: 3, s: 3, d: 4, m: 4, t: 4, e: 5, h: 5, n: 5, x: 5, u: 6, v: 6, w: 6, o: 7, z: 7, f: 8, p: 8 };
@@ -120,68 +84,4 @@ export function namePalanHTML(r, ul, pl, original) {
       <p>${t('numDestiny', ul)} <b>${r.destiny}</b> (${P(r.destiny)}) ↔ ${t('numName', ul)} <b>${r.name}</b>: <b>${MATCH[r.matchDestiny][ul]}</b></p></div>
       <p class="small">${ul ? 'இவருக்குப் பொருத்தமான பெயர் எண்கள்' : 'Name numbers that suit this person'}: <b>${r.good.join(', ')}</b>${r.good.includes(r.name) ? (ul ? ' — தற்போதைய பெயர் பொருத்தமாக உள்ளது.' : ' — the present name already suits.') : (ul ? ' — எழுத்துக்கூட்டலைச் சிறிது மாற்றி இந்த எண்களில் ஒன்றைப் பெறலாம்.' : ' — a small spelling change can bring the name to one of these.')}</p>` : ''}
     <p class="muted small">${t('numMethod', ul)}</p></section>`;
-}
-
-// ================================================================ PALM PHOTO
-/** Load a photo file, downscale it (longest side `max`) and return a JPEG data URL. Orientation from EXIF is honoured by the browser. */
-export function loadPhoto(file, max = 1100) {
-  return new Promise((res, rej) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      res(c.toDataURL('image/jpeg', 0.85));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); };
-    img.src = url;
-  });
-}
-
-/** "Line boost": grey-scale high-pass filter that makes palm creases stand out as dark lines on a light background. */
-export function enhancePalm(dataUrl) {
-  return new Promise((res) => {
-    const img = new Image();
-    img.onload = () => {
-      const w = img.naturalWidth, h = img.naturalHeight;
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      g.drawImage(img, 0, 0);
-      const src = g.getImageData(0, 0, w, h);
-      // blurred copy = local average brightness
-      const b = document.createElement('canvas'); b.width = w; b.height = h;
-      const bg = b.getContext('2d', { willReadFrequently: true });
-      const r = Math.max(4, Math.round(Math.max(w, h) / 90));
-      let blurred;
-      if ('filter' in bg) { bg.filter = `blur(${r}px)`; bg.drawImage(img, 0, 0); blurred = bg.getImageData(0, 0, w, h).data; }
-      else { // fallback: scale down and up
-        const s = document.createElement('canvas'); s.width = Math.max(1, w >> 4); s.height = Math.max(1, h >> 4);
-        s.getContext('2d').drawImage(img, 0, 0, s.width, s.height); bg.imageSmoothingEnabled = true; bg.drawImage(s, 0, 0, w, h);
-        blurred = bg.getImageData(0, 0, w, h).data;
-      }
-      const d = src.data;
-      const lum = (a, i) => 0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2];
-      for (let i = 0; i < d.length; i += 4) {
-        const v = lum(d, i) - lum(blurred, i);            // negative where a crease is darker than its surroundings
-        const o = Math.max(0, Math.min(255, 235 + v * 5.5)); // light background, dark lines
-        d[i] = o; d[i + 1] = o * 0.96; d[i + 2] = o * 0.9; // warm paper tint
-      }
-      g.putImageData(src, 0, 0);
-      res(c.toDataURL('image/jpeg', 0.85));
-    };
-    img.src = dataUrl;
-  });
-}
-
-/** Full palm report body (for screen and PDF). */
-export function palmReportBody(sel, ul, pl, photo, name, dateStr, hand) {
-  const L = (k) => S[k][ul];
-  return `<div class="report">
-    <header class="rhead"><div class="om">ॐ</div><h1>${ul ? 'கைரேகை பலன் அறிக்கை' : 'Palm Reading Report'}</h1>
-      ${name ? `<p class="rname">${esc(name)}</p>` : ''}<p class="muted small">${L('generatedBy')} · ${dateStr}</p></header>
-    ${photo ? `<section class="card center"><img src="${photo}" alt="" style="max-width:62%;border-radius:10px;border:1px solid #e6d6b8"><p class="muted small">${hand === 'L' ? (ul ? 'இடது கை' : 'Left hand') : (ul ? 'வலது கை' : 'Right hand')}</p></section>` : ''}
-    ${palmReadingHTML(sel, ul, pl)}</div>`;
 }

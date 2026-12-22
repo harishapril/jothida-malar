@@ -20,10 +20,9 @@ import {
 import {
   starOptions, babyLettersHTML, NAME_LETTERS, findStarHTML, yearlyHTML, calendarGridHTML, calendarListHTML, calendarDayHTML, muhurthamHTML, MUHURTHA_TYPES,
 } from './features2.js';
-import { PALM, palmSVG, palmReadingHTML, namePalan, namePalanHTML, loadPhoto, enhancePalm, palmReportBody } from './features3.js';
+import { namePalan, namePalanHTML } from './features3.js';
 import { monthDays, muhurthamDays, FEST } from '../engine/calendar.js';
 const FEST_NAME = (f, ul) => FEST[f].name[ul];
-import { PALM_ONLINE_URL, PALM_APP_TOKEN } from '../config.js';
 import { LIFE_VIEWS, LIFE_TITLE } from './features4.js';
 import { icon } from './icons.js';
 import { tamilYearName } from './features2.js';
@@ -32,7 +31,7 @@ import { localToUtc } from '../engine/time.js';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 const LOGO = (size) => `<svg viewBox="0 0 512 512" width="${size}" height="${size}" aria-hidden="true" class="logo-svg"><rect width="512" height="512" rx="112" fill="#7C1D1D"/><g stroke="#E0A526" stroke-width="14" fill="none"><rect x="88" y="88" width="336" height="336"/><line x1="88" y1="172" x2="424" y2="172"/><line x1="88" y1="340" x2="424" y2="340"/><line x1="172" y1="88" x2="172" y2="424"/><line x1="340" y1="88" x2="340" y2="424"/><line x1="256" y1="88" x2="256" y2="172"/><line x1="256" y1="340" x2="256" y2="424"/><line x1="88" y1="256" x2="172" y2="256"/><line x1="340" y1="256" x2="424" y2="256"/><line x1="176" y1="122" x2="206" y2="92" stroke-width="9"/></g><rect x="179" y="179" width="154" height="154" fill="#5A1212"/><circle cx="256" cy="256" r="38" fill="#F6D77A"/></svg>`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -66,7 +65,7 @@ const routes = {
   setup: viewSetup, home: viewHome, form: viewForm, chart: viewChart, porutham: viewPorutham, settings: viewSettings, panchang: viewPanchang,
   saved: viewSaved, about: viewAbout, rasipalan: () => viewRasiFeature('rasipalan'), chandra: () => viewRasiFeature('chandra'),
   peyarchi: () => viewRasiFeature('peyarchi'), graha: viewGraha, stars: viewStars, num: viewNum,
-  life: viewLife, cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'), palm: viewPalm,
+  life: viewLife, cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'),
 };
 function go(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
 function render() {
@@ -191,7 +190,7 @@ function viewHome() {
     <section class="grp"><h2>${L('Days & timing', 'நாள் & காலம்')}</h2>
       <div class="tiles">${tile('#/panchang', 'almanac', L('Panchangam', 'பஞ்சாங்கம்'))}${tile('#/cal', 'calendar', L('Calendar', 'நாட்காட்டி'))}${tile('#/rasipalan', 'moon', L('Rasi palan', 'ராசி பலன்'))}${tile('#/yearly', 'year', L('Yearly palan', 'ஆண்டு பலன்'))}${tile('#/peyarchi', 'saturn', L('Peyarchi', 'பெயர்ச்சி'))}${tile('#/chandra', 'shadowmoon', L('Chandrash&shy;tamam', 'சந்திர அஷ்டமம்'))}${tile('#/muhurtham', 'lamp', L('Muhurtham', 'முகூர்த்தம்'))}</div></section>
     <section class="grp"><h2>${L('More', 'மேலும்')}</h2>
-      <div class="tiles">${tile('#/baby', 'baby', L('Baby names', 'குழந்தை பெயர்'))}${tile('#/num', 'name', L('Name palan', 'பெயர் பலன்'))}${tile('#/palm', 'hand', L('Palmistry', 'கைரேகை'))}${tile('#/stars', 'stars', L('27 stars', '27 நட்சத்திரம்'))}${tile('#/graha', 'sun', L('Navagraham', 'நவக்கிரகம்'))}</div></section>`, { back: false, nav: 'home' });
+      <div class="tiles">${tile('#/baby', 'baby', L('Baby names', 'குழந்தை பெயர்'))}${tile('#/num', 'name', L('Name palan', 'பெயர் பலன்'))}${tile('#/stars', 'stars', L('27 stars', '27 நட்சத்திரம்'))}${tile('#/graha', 'sun', L('Navagraham', 'நவக்கிரகம்'))}</div></section>`, { back: false, nav: 'home' });
   // today's festivals (calendar engine, cached per month) — filled after the screen is shown
   if (t0) setTimeout(() => {
     const el = $('#hfest'); if (!el) return;
@@ -223,7 +222,6 @@ function viewAbout() {
       <li>${ul ? 'புதிய ஜாதகம்: பெயர், பிறந்த தேதி, ஊர், நேரம் (தெரிந்தால்) கொடுக்கவும். "கட்டங்கள்" பகுதியில் ராசி கட்டத்தின் எந்தக் கட்டத்தைத் தொட்டாலும் அந்த பாவத்தின் பலன் தெரியும்.' : 'New Jathagam: enter name, date, place and time of birth (if known). In the Charts tab, tap any box of the rasi chart to read that house.'}</li>
       <li>${ul ? 'ராசி பலன், ஆண்டு பலன், பெயர்ச்சி, சந்திராஷ்டமம்: உங்கள் ராசியை ஒருமுறை தொட்டால் போதும் — எல்லா இடங்களிலும் அது நினைவில் இருக்கும்.' : 'Rasi Palan, Yearly Palan, Peyarchi and Chandrashtamam: tap your rasi once — the app remembers it everywhere.'}</li>
       <li>${ul ? 'நாட்காட்டி: விழாக்கள், விரத நாட்கள், உங்கள் நட்சத்திரத்துக்கான தாரா பலம். நட்சத்திரம் அறிய: பிறந்த தேதியிலிருந்து நட்சத்திரம்.' : 'Calendar: festivals, vratham days and tarabalam for your star. Find Star: your star from the date of birth.'}</li>
-      <li>${ul ? 'கைரேகை: உள்ளங்கைப் புகைப்படத்துடன் ஆஃப்லைன் வழிகாட்டல், அல்லது (அமைக்கப்பட்டிருந்தால்) ஆன்லைன் AI முறை.' : 'Palmistry: offline guided reading with your palm photo, or the online AI reading (when set up).'}</li>
       <li>${ul ? 'மேல் வலது ⚙ குறி: மொழி அமைப்புகள், இந்த உதவிப் பக்கம்.' : 'The ⚙ at the top right: language settings and this help page.'}</li>
       <li>${ul ? 'ஜாதகங்கள் உங்கள் சாதனத்திலேயே இருக்கும்; பெரும்பாலான வசதிகள் இணையம் இல்லாமல் செயல்படும்.' : 'Horoscopes stay on your device; almost everything works without internet.'}</li>
     </ul></section>
@@ -908,180 +906,6 @@ function viewFindStar() {
   };
   $('#fgo').onclick = () => run(true);
   if (last.date) run(false);
-}
-
-// ---------------------------------------------------------------- palmistry (photo-guided)
-const PALM_PHOTO_KEY = 'jt.palmPhoto';
-const palmMem = { orig: null, boost: null };
-function palmPhotoGet() { if (palmMem.orig) return palmMem.orig; try { palmMem.orig = localStorage.getItem(PALM_PHOTO_KEY); } catch (e) { /* storage blocked */ } return palmMem.orig; }
-function palmPhotoSet(v) { palmMem.orig = v; palmMem.boost = null; try { if (v) localStorage.setItem(PALM_PHOTO_KEY, v); else localStorage.removeItem(PALM_PHOTO_KEY); } catch (e) { /* too big or blocked: keep in memory */ } }
-let palmMode = null; // 'online' | 'offline' — asked each time the app is opened
-async function readPalmOnline(photo, hand) {
-  if (!PALM_ONLINE_URL) throw new Error('not_configured');
-  if (navigator.onLine === false) throw new Error('offline');
-  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 70000);
-  try {
-    const r = await fetch(PALM_ONLINE_URL, {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'content-type': 'application/json', ...(PALM_APP_TOKEN ? { 'x-app-token': PALM_APP_TOKEN } : {}) },
-      body: JSON.stringify({ image: photo.split(',')[1], hand }),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) throw new Error(j.error || 'server');
-    return j;
-  } catch (e) {
-    if (e.name === 'AbortError') throw new Error('timeout');
-    if (e instanceof TypeError) throw new Error(navigator.onLine === false ? 'offline' : 'network');
-    throw e;
-  } finally { clearTimeout(timer); }
-}
-function viewPalmChoice() {
-  const ul = settings.ul;
-  const L = (en, ta) => (ul ? ta : en);
-  shell(T('palmTile'), `<section class="card palm-choice">
-      <div class="pc-ic">✋</div>
-      <h3>${L('How would you like your palm read?', 'உங்கள் கைரேகையை எப்படிப் படிக்க வேண்டும்?')}</h3>
-      <button class="btn primary wide" id="pon">🌐 ${L('Read my palm online (AI)', 'ஆன்லைனில் படிக்கவும் (AI)')}</button>
-      <p class="small">${L('Needs internet. Your palm photo is sent securely to an AI reading service (Anthropic Claude), which identifies the lines; the app then gives the prediction. Jothida Malar does not keep the photo on any server.', 'இணையம் தேவை. உங்கள் உள்ளங்கைப் புகைப்படம் பாதுகாப்பாக ஒரு AI சேவைக்கு (Anthropic Claude) அனுப்பப்பட்டு ரேகைகள் கண்டறியப்படும்; பின் செயலி பலன் தரும். ஜோதிட மலர் புகைப்படத்தை எந்தச் சேவையகத்திலும் வைத்திருப்பதில்லை.')}</p>
-      ${PALM_ONLINE_URL ? '' : `<p class="note warn small">${L('Online reading is not set up in this version yet — please use the offline reading.', 'இந்தப் பதிப்பில் ஆன்லைன் வசதி இன்னும் அமைக்கப்படவில்லை — ஆஃப்லைன் முறையைப் பயன்படுத்தவும்.')}</p>`}
-      <button class="btn wide" id="poff">✋ ${L('No, offline guided reading', 'வேண்டாம், ஆஃப்லைன் வழிகாட்டல் முறை')}</button>
-      <p class="small muted">${L('Works without internet: compare your photo or hand with the guide and tap what you see.', 'இணையம் இல்லாமல் செயல்படும்: உங்கள் புகைப்படம் / கையை வழிகாட்டியுடன் ஒப்பிட்டுத் தொடவும்.')}</p>
-    </section>`);
-  const on = $('#pon');
-  if (!PALM_ONLINE_URL) on.disabled = true;
-  on.onclick = () => { palmMode = 'online'; viewPalm(); };
-  $('#poff').onclick = () => { palmMode = 'offline'; viewPalm(); };
-}
-function viewPalm() {
-  if (!palmMode) return viewPalmChoice();
-  const ul = settings.ul, pl = settings.pl;
-  const P = settings.palmState || {};
-  const online = palmMode === 'online';
-  const ai = online ? settings.palmAI : null;
-  const sel = { ...(settings.palm || {}) };
-  const hand = P.hand || 'R';
-  const view = P.view || 'boost';
-  let step = Math.min(P.step || 0, PALM.length);
-  const photo = palmPhotoGet();
-  const save = (patch) => { settings.palmState = { ...settings.palmState, ...patch }; saveSettings(); };
-  const L = (en, ta) => (ul ? ta : en);
-  const pickers = `<input id="pcam" type="file" accept="image/*" capture="environment" hidden><input id="pgal" type="file" accept="image/*" hidden>`;
-  if (!photo && !P.noPhoto) {
-    shell(T('palmTile'), `<section class="card">
-        <h3>${L('Step 1 · Add a photo of your palm', 'படி 1 · உங்கள் உள்ளங்கைப் புகைப்படம்')}</h3>
-        <ul class="plist small">
-          <li>${L('Good daylight or a bright light from above — no flash glare.', 'நல்ல பகல் வெளிச்சம் அல்லது மேலிருந்து பிரகாசமான விளக்கு — ஃபிளாஷ் ஒளிர்வு வேண்டாம்.')}</li>
-          <li>${L('Open the hand flat, fingers together, palm facing the camera.', 'கையைத் தட்டையாகத் திறந்து, விரல்களைச் சேர்த்து, உள்ளங்கை கேமராவை நோக்கி இருக்கட்டும்.')}</li>
-          <li>${L('Fill the photo with the whole palm and the wrist line.', 'முழு உள்ளங்கையும் மணிக்கட்டு ரேகையும் புகைப்படத்தில் நிறைந்திருக்கட்டும்.')}</li>
-          <li>${L('Traditionally men show the right hand and women the left.', 'பாரம்பரியமாக ஆண்கள் வலது கை, பெண்கள் இடது கை காட்டுவர்.')}</li>
-        </ul>
-        <div class="dl-row"><label class="btn primary" for="pcam">📷 ${L('Take photo', 'புகைப்படம் எடு')}</label><label class="btn" for="pgal">🖼 ${L('Choose photo', 'புகைப்படம் தேர்வு')}</label></div>${pickers}
-        <p class="muted small">🔒 ${L('The photo stays on this device and is never uploaded.', 'புகைப்படம் இந்தச் சாதனத்திலேயே இருக்கும்; எங்கும் பதிவேற்றப்படாது.')}</p>
-        <p class="center small"${online ? ' hidden' : ''}><a href="#" id="pnone">${L('Continue without a photo ›', 'புகைப்படம் இல்லாமல் தொடர ›')}</a></p></section>`);
-    wirePalmPickers();
-    $('#pnone').onclick = (e) => { e.preventDefault(); save({ noPhoto: true }); viewPalm(); };
-    return;
-  }
-  if (online && !ai && P.step === undefined) step = PALM.length; // online: show the read button first, questions only for corrections
-  const sec = PALM[Math.min(step, PALM.length - 1)];
-  const done = step >= PALM.length;
-  const conf = { high: L('sure', 'உறுதி'), medium: L('fairly sure', 'ஓரளவு உறுதி'), low: L('unsure', 'உறுதியில்லை') };
-  shell(T('palmTile'), `
-    ${photo ? `<section class="card palm-view">
-      <div class="pv-bar"><div class="seg sm" data-name="pview"><button type="button" data-v="boost" class="${view === 'boost' ? 'on' : ''}">✨ ${L('Line boost', 'ரேகை தெளிவு')}</button><button type="button" data-v="orig" class="${view === 'orig' ? 'on' : ''}">${L('Original', 'அசல்')}</button></div>
-        <div class="seg sm" data-name="phand"><button type="button" data-v="R" class="${hand === 'R' ? 'on' : ''}">${L('Right', 'வலது')}</button><button type="button" data-v="L" class="${hand === 'L' ? 'on' : ''}">${L('Left', 'இடது')}</button></div></div>
-      <div class="pv-box" id="pvbox"><img id="pvimg" alt="${L('Your palm', 'உங்கள் உள்ளங்கை')}"><div class="pv-guide">${palmSVG(done ? null : sec.key, ul, hand === 'L')}</div></div>
-      <p class="muted small center">${L('Tap the photo to zoom · the small hand shows where to look', 'பெரிதாக்கப் புகைப்படத்தைத் தொடவும் · எங்கே பார்க்க வேண்டும் என்பதைச் சிறிய கை காட்டும்')}</p>
-      <div class="dl-row"><label class="btn small-btn" for="pcam">📷 ${L('Retake', 'மீண்டும் எடு')}</label><label class="btn small-btn" for="pgal">🖼 ${L('Change', 'மாற்று')}</label></div>${pickers}
-    </section>` : `<section class="card"><div class="palm-wrap"><div>${palmSVG(done ? null : sec.key, ul, hand === 'L')}</div><div class="center"><p class="small">${L('No photo — compare with your own hand.', 'புகைப்படம் இல்லை — உங்கள் கையுடன் ஒப்பிடுங்கள்.')}</p><label class="btn small-btn" for="pgal">🖼 ${L('Add photo', 'புகைப்படம் சேர்')}</label>${pickers}</div></div></section>`}
-    ${online && photo ? `<section class="card ai-box">
-      ${ai ? `<p><span class="pill ok">AI</span> <b>${L('Read online from your photo', 'உங்கள் புகைப்படத்திலிருந்து ஆன்லைனில் படிக்கப்பட்டது')}</b></p>
-        ${ai.note ? `<p class="small">${esc(ai.note[ul] || ai.note[0])}</p>` : ''}
-        <p class="small muted">${L('Tap a coloured dot below to check or correct any answer.', 'எந்தப் பதிலையும் சரிபார்க்க / திருத்தக் கீழே உள்ள வண்ணப் புள்ளியைத் தொடவும்.')}</p>
-        <button class="btn wide" id="pread-ai">🌐 ${L('Read again', 'மீண்டும் படி')}</button>`
-      : `<button class="btn primary wide" id="pread-ai">🌐 ${L('Read my palm', 'என் கைரேகையைப் படி')}</button>
-        <p class="small muted center">${L('or', 'அல்லது')} <a href="#" id="pself">${L('answer the questions myself', 'கேள்விகளுக்கு நானே பதில் சொல்கிறேன்')}</a></p>`}
-      <div id="pai-msg"></div></section>` : ''}
-    <div class="pdots">${PALM.map((x, i) => `<button type="button" data-step="${i}" class="${i === step ? 'on' : ''}${sel[x.key] !== undefined ? ' done' : ''}" style="--pc:${x.colour}" aria-label="${x.title[ul]}"></button>`).join('')}<button type="button" data-step="${PALM.length}" class="rep${done ? ' on' : ''}" aria-label="report">★</button></div>
-    ${done ? '' : `<section class="card palm-q" style="border-top:4px solid ${sec.colour}">
-      <p class="small muted">${L(`Step ${step + 2} of ${PALM.length + 1}`, `படி ${step + 2} / ${PALM.length + 1}`)}</p>
-      <h3 style="color:${sec.colour}">${sec.title[ul]}</h3><p class="small">${esc(sec.help[ul])}</p>
-      <p class="small"><b>${photo ? L('Look at your photo — which is closest?', 'உங்கள் புகைப்படத்தைப் பாருங்கள் — எது மிக அருகில் உள்ளது?') : L('Which is closest to your hand?', 'உங்கள் கைக்கு எது மிக அருகில் உள்ளது?')}</b></p>
-      <div class="opts">${sec.opts.map((o, i) => `<button type="button" class="opt${sel[sec.key] === i ? ' on' : ''}" data-o="${i}">${o[0][ul]}</button>`).join('')}</div>
-      <div class="dl-row"><button class="btn" id="pback" ${step === 0 ? 'disabled' : ''}>‹ ${L('Back', 'பின்')}</button><button class="btn" id="pskip">${L('Not sure / skip', 'தெரியவில்லை / தவிர்')} ›</button></div>
-    </section>`}
-    <div id="preport"></div>`);
-  // photo view
-  const img = $('#pvimg');
-  if (img) {
-    const show = async () => {
-      if (view === 'boost') { if (!palmMem.boost) { img.style.opacity = '.4'; img.src = photo; palmMem.boost = await enhancePalm(photo); } img.src = palmMem.boost; img.style.opacity = '1'; } else img.src = photo;
-    };
-    show();
-    $('#pvbox').onclick = () => $('#pvbox').classList.toggle('zoom');
-  }
-  wireSeg(app, (name, v) => { if (name === 'pview') save({ view: v }); if (name === 'phand') save({ hand: v }); viewPalm(); });
-  wirePalmPickers();
-  $$('.pdots [data-step]').forEach((b) => { b.onclick = () => { save({ step: +b.dataset.step }); viewPalm(); }; });
-  $$('.palm-q .opt').forEach((b) => { b.onclick = () => { sel[sec.key] = +b.dataset.o; settings.palm = sel; save({ step: step + 1 }); viewPalm(); }; });
-  const pb = $('#pback'); if (pb) pb.onclick = () => { save({ step: Math.max(0, step - 1) }); viewPalm(); };
-  const ps = $('#pskip'); if (ps) ps.onclick = () => { delete sel[sec.key]; settings.palm = sel; save({ step: step + 1 }); viewPalm(); };
-  // report
-  const out = $('#preport');
-  // online reading
-  const rb = $('#pread-ai');
-  if (rb) rb.onclick = async () => {
-    const msg = $('#pai-msg');
-    const ov = document.createElement('div'); ov.className = 'overlay';
-    ov.innerHTML = `<div class="card center"><div class="spinner"></div><p>${L('Reading your palm…', 'உங்கள் கைரேகையைப் படிக்கிறது…')}</p><p class="small muted">${L('This takes 10–30 seconds.', 'இதற்கு 10–30 வினாடிகள் ஆகும்.')}</p></div>`;
-    document.body.appendChild(ov);
-    try {
-      const r = await readPalmOnline(photo, hand);
-      if (!r.isPalm) { msg.innerHTML = `<p class="note warn small">${L('This does not look like a clear palm photo. Please retake it with the open palm filling the picture, in good light.', 'இது தெளிவான உள்ளங்கைப் புகைப்படமாகத் தெரியவில்லை. நல்ல வெளிச்சத்தில், திறந்த உள்ளங்கை முழுவதும் தெரியும்படி மீண்டும் எடுக்கவும்.')}</p>`; return; }
-      const nsel = {};
-      for (const x of PALM) if (r.answers[x.key] !== null && r.answers[x.key] !== undefined) nsel[x.key] = r.answers[x.key];
-      settings.palm = nsel; settings.palmAI = { answers: r.answers, confidence: r.confidence, note: r.note, quality: r.quality, at: Date.now() };
-      settings.palmState = { ...(settings.palmState || {}), step: PALM.length }; saveSettings();
-      viewPalm();
-    } catch (e) {
-      const m = e.message;
-      const text = m === 'offline' ? L('No internet. Please turn on mobile data or Wi-Fi and try again.', 'இணைய இணைப்பு இல்லை. மொபைல் டேட்டா அல்லது Wi-Fi-ஐ இயக்கி மீண்டும் முயலவும்.')
-        : m === 'timeout' || m === 'network' ? L('Could not reach the reading service. Check the internet and try again.', 'சேவையை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.')
-        : m === 'not_configured' ? L('Online reading is not set up in this version.', 'இந்தப் பதிப்பில் ஆன்லைன் வசதி அமைக்கப்படவில்லை.')
-        : L('The reading service had a problem. Please try again later.', 'சேவையில் சிக்கல். சிறிது நேரம் கழித்து முயலவும்.') + ` (${esc(m)})`;
-      if (msg) msg.innerHTML = `<p class="note warn small">${text}</p><div class="dl-row"><button class="btn" id="pretry">↻ ${L('Try again', 'மீண்டும் முயல்')}</button><button class="btn" id="pgooff">✋ ${L('Offline reading', 'ஆஃப்லைன் முறை')}</button></div>`;
-      const rt = $('#pretry'); if (rt) rt.onclick = () => $('#pread-ai').click();
-      const go2 = $('#pgooff'); if (go2) go2.onclick = () => { palmMode = 'offline'; save({ step: 0 }); viewPalm(); };
-    } finally { ov.remove(); }
-  };
-  const pself = $('#pself'); if (pself) pself.onclick = (e) => { e.preventDefault(); save({ step: 0 }); viewPalm(); };
-  if ((Object.keys(sel).length || done) && !(online && !ai && !Object.keys(sel).length)) {
-    out.innerHTML = `${(palmReadingHTML(sel, ul, pl) || '').replace(/<h4>([^<]*?):/g, (m, title) => { const sx = PALM.find((x) => x.title[ul] === title); const c = ai && sx && ai.answers[sx.key] === sel[sx.key] ? ai.confidence[sx.key] : null; return c ? `<h4><span class="cchip c-${c}">AI · ${conf[c]}</span> ${title}:` : m; }) || `<section class="card"><p class="muted">${L('No answers yet.', 'இன்னும் பதில்கள் இல்லை.')}</p></section>`}
-      <section class="card"><label for="pname">${L('Name for the report (optional)', 'அறிக்கைக்கான பெயர் (விருப்பம்)')}</label><input id="pname" value="${esc(P.name || '')}" autocomplete="off">
-        <div class="dl-row"><button class="btn primary" id="ppdf">⬇ ${T('pdf')}</button><button class="btn" id="preset">↺ ${L('Start again', 'மீண்டும் தொடங்கு')}</button></div></section>`;
-    if (done) out.scrollIntoView({ block: 'start' });
-    $('#pname').onchange = (e) => save({ name: e.target.value.trim() });
-    $('#ppdf').onclick = () => {
-      const name = $('#pname').value.trim(); save({ name });
-      const t0 = new Date();
-      makePDF(palmReportBody(sel, ul, pl, photo ? (palmMem.boost && view === 'boost' ? palmMem.boost : photo) : null, name, fmtD(t0, ul), hand),
-        `${asciiName(name || 'Palm')}_Palm_Report_${String(t0.getDate()).padStart(2, '0')}-${String(t0.getMonth() + 1).padStart(2, '0')}-${t0.getFullYear()}.pdf`);
-    };
-    $('#preset').onclick = () => { if (!confirm(L('Clear the answers and the photo?', 'பதில்களையும் புகைப்படத்தையும் அழிக்கவா?'))) return; settings.palm = {}; settings.palmState = {}; settings.palmAI = null; saveSettings(); palmPhotoSet(null); viewPalm(); };
-  }
-}
-function wirePalmPickers() {
-  ['#pcam', '#pgal'].forEach((id) => {
-    const inp = $(id); if (!inp) return;
-    inp.onchange = async (e) => {
-      const f = e.target.files && e.target.files[0]; if (!f) return;
-      try {
-        palmPhotoSet(await loadPhoto(f)); settings.palmAI = null;
-        settings.palmState = { ...(settings.palmState || {}), noPhoto: false, step: (settings.palmState && settings.palmState.step) || 0 }; saveSettings();
-        viewPalm();
-      } catch (err) { toast(settings.ul ? '⚠ இந்தப் புகைப்படத்தைத் திறக்க முடியவில்லை.' : '⚠ Could not open this photo.'); }
-    };
-  });
 }
 
 // tap a box in the Rasi / Navamsa chart to see that house

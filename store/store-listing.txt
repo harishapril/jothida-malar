@@ -37,7 +37,6 @@ DAILY TOOLS (tap the home wheel)
 • Muhurtham finder for marriage, house-warming, new business, travel and vehicle purchase
 • Baby name letters by star and pada, and find your star from the date of birth
 • Name palan and numerology, with harmony between the name and the date of birth
-• Palmistry (kairegai) from your palm photo: offline guided reading, or optional online AI reading
 • Navagraha and 27-star guides
 • Tap any box in the rasi chart to read about that house
 
@@ -48,7 +47,7 @@ TWO LANGUAGES
 Menus in Tamil or English, plus a separate prediction language for each person, so you can read a horoscope in the language the family prefers.
 
 PRIVATE
-No account, no ads, no tracking. Horoscopes are saved only on your phone. A palm photo is sent online only if you choose the online palm reading.
+No account, no ads, no tracking. Horoscopes are saved only on your phone.
 
 Predictions follow traditional Jyotish rules and describe tendencies and timing, not certainties. Please use them as guidance.
 
@@ -56,7 +55,7 @@ Open source under the GNU GPL-3.0 licence.
 
 What's new / release notes:
 <en-GB>
-First release: horoscope, dasa-bhukti, peyarchi palan, porutham, panchangam, Tamil calendar with festivals, muhurtham finder, rasi palan, baby names, name palan, palmistry and PDF reports – in Tamil and English.
+First release: horoscope, dasa-bhukti, peyarchi palan, porutham, panchangam, Tamil calendar with festivals, muhurtham finder, rasi palan, baby names, name palan and PDF reports – in Tamil and English.
 </en-GB>
 
 ---------------------------- TAMIL – ta-IN (add as a translation: Store presence > Main store listing > Manage translations > Add your own translations > Tamil) ----------------------------
@@ -92,7 +91,6 @@ Full description (max 4000):
 • முகூர்த்தம்: திருமணம், கிரகப் பிரவேசம், புதிய தொழில், பயணம், வாகனம் வாங்குதல்
 • நட்சத்திர பாதப்படி குழந்தை பெயர் எழுத்துகள்; பிறந்த தேதியிலிருந்து நட்சத்திரம் அறிதல்
 • பெயர் பலன், எண் கணிதம் – பெயருக்கும் பிறந்த தேதிக்குமான பொருத்தம்
-• உள்ளங்கைப் புகைப்படத்திலிருந்து கைரேகை பலன்: ஆஃப்லைன் வழிகாட்டல் அல்லது விருப்பமான ஆன்லைன் AI முறை
 • நவக்கிரக, 27 நட்சத்திர விளக்கங்கள்
 • ராசி கட்டத்தில் எந்தக் கட்டத்தைத் தொட்டாலும் அந்த பாவத்தின் பலன்
 
@@ -111,7 +109,7 @@ GNU GPL-3.0 உரிமத்தின் கீழ் திறந்த ம�
 
 What's new / release notes:
 <ta-IN>
-முதல் வெளியீடு: ஜாதகம், தசா புக்தி, பெயர்ச்சி பலன், பொருத்தம், பஞ்சாங்கம், விழாக்களுடன் தமிழ் நாட்காட்டி, முகூர்த்தம், ராசி பலன், குழந்தை பெயர், பெயர் பலன், கைரேகை, PDF அறிக்கை – தமிழ், ஆங்கிலத்தில்.
+முதல் வெளியீடு: ஜாதகம், தசா புக்தி, பெயர்ச்சி பலன், பொருத்தம், பஞ்சாங்கம், விழாக்களுடன் தமிழ் நாட்காட்டி, முகூர்த்தம், ராசி பலன், குழந்தை பெயர், பெயர் பலன், PDF அறிக்கை – தமிழ், ஆங்கிலத்தில்.
 </ta-IN>
 
 ---------------------------- OTHER STORE SETTINGS ----------------------------
@@ -129,14 +127,7 @@ Graphics (in the 'graphics' folder):
 ---------------------------- DATA SAFETY FORM (Play Console > App content > Data safety) ----------------------------
 Does your app collect or share any of the required user data types?  Yes
 Is all of the user data collected by your app encrypted in transit?   Yes
-Do you provide a way for users to request that their data is deleted?  Yes (nothing is kept on a server; on-device data is cleared with "Start again" / uninstall)
-
-Data type:  Photos and videos > Photos
-  Collected: Yes          Shared: No (sent only to a service provider that processes it for the app)
-  Processed ephemerally: Yes (not stored)
-  Required or optional: Optional (only when the user chooses the online palm reading)
-  Purpose: App functionality
+Do you provide a way for users to request that their data is deleted?  Yes (nothing is kept on a server; Settings > "Delete all saved horoscopes", or uninstalling, removes everything)
 
 App activity > Other user-generated content (place names typed for the online place search):
   Collected: Yes, processed ephemerally, optional, purpose: App functionality
-  (If you leave online palm reading switched off — PALM_ONLINE_URL empty — answer only this place-search item.)

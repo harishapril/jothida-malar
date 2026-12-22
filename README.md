@@ -58,6 +58,3 @@ tests/        Swiss-Ephemeris comparison, porutham tests, prediction smoke test 
 windows/      Start-JothidaMalar.bat (portable launcher) · installer.nsi (NSIS installer) · icon
 build.mjs     builds www/ (for Android) and dist/JothidaMalar.html (single file)
 ```
-
-## Online palm reading (optional)
-The palmistry screen always offers an offline guided reading. To also offer the online AI reading, deploy the small relay in `worker/` (see `worker/README.md`) and put its address in `src/config.js`. After changing palm options in `src/data/palm.js`, run `npm run worker` to regenerate `worker/palm-worker.js`.
