@@ -21,15 +21,18 @@ import {
   starOptions, babyLettersHTML, NAME_LETTERS, findStarHTML, yearlyHTML, calendarGridHTML, calendarListHTML, calendarDayHTML, muhurthamHTML, MUHURTHA_TYPES,
 } from './features2.js';
 import { PALM, palmSVG, palmReadingHTML, namePalan, namePalanHTML, loadPhoto, enhancePalm, palmReportBody } from './features3.js';
-import { monthDays, muhurthamDays } from '../engine/calendar.js';
+import { monthDays, muhurthamDays, FEST } from '../engine/calendar.js';
+const FEST_NAME = (f, ul) => FEST[f].name[ul];
 import { PALM_ONLINE_URL, PALM_APP_TOKEN } from '../config.js';
 import { LIFE_VIEWS, LIFE_TITLE } from './features4.js';
+import { icon } from './icons.js';
+import { tamilYearName } from './features2.js';
 import { siderealLon, A as ASTRO } from '../engine/astro.js';
 import { localToUtc } from '../engine/time.js';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const LOGO = (size) => `<svg viewBox="0 0 512 512" width="${size}" height="${size}" aria-hidden="true" class="logo-svg"><rect width="512" height="512" rx="112" fill="#7C1D1D"/><g stroke="#E0A526" stroke-width="14" fill="none"><rect x="88" y="88" width="336" height="336"/><line x1="88" y1="172" x2="424" y2="172"/><line x1="88" y1="340" x2="424" y2="340"/><line x1="172" y1="88" x2="172" y2="424"/><line x1="340" y1="88" x2="340" y2="424"/><line x1="256" y1="88" x2="256" y2="172"/><line x1="256" y1="340" x2="256" y2="424"/><line x1="88" y1="256" x2="172" y2="256"/><line x1="340" y1="256" x2="424" y2="256"/><line x1="176" y1="122" x2="206" y2="92" stroke-width="9"/></g><rect x="179" y="179" width="154" height="154" fill="#5A1212"/><circle cx="256" cy="256" r="38" fill="#F6D77A"/></svg>`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -85,11 +88,16 @@ document.addEventListener('click', (e) => {
   go(a.getAttribute('href'));
 });
 
-function shell(title, body, { back = true, actions = '' } = {}) {
+const NAV = [['home', '#/home', 'home', ['Home', 'முகப்பு']], ['saved', '#/saved', 'scroll', ['Horoscopes', 'ஜாதகங்கள்']], ['cal', '#/cal', 'calendar', ['Calendar', 'நாட்காட்டி']], ['settings', '#/settings', 'gear', ['Settings', 'அமைப்புகள்']]];
+function shell(title, body, { back = true, actions = '', nav = null } = {}) {
+  const route = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+  const navKey = nav || (NAV.some((n) => n[0] === route) ? route : null);
+  document.body.classList.toggle('has-nav', !!navKey);
   app.innerHTML = `<header class="top">
-      ${back ? `<button class="icon" data-back aria-label="${T('back')}">‹</button>` : `<span class="logo">${LOGO(34)}</span>`}
+      ${back && !navKey ? `<button class="icon" data-back aria-label="${T('back')}">‹</button>` : `<span class="logo">${LOGO(34)}</span>`}
       <h1>${title}</h1><div class="acts">${actions}</div></header>
-    <main>${body}</main>`;
+    <main>${body}</main>
+    ${navKey ? `<nav class="bnav" aria-label="${settings.ul ? 'முதன்மை' : 'Main'}">${NAV.map(([k, h, ic, lb]) => `<a href="${h}" class="${k === navKey ? 'on' : ''}"${k === navKey ? ' aria-current="page"' : ''}>${icon(ic, 22)}<span>${lb[settings.ul]}</span></a>`).join('')}</nav>` : ''}`;
   const b = $('[data-back]', app);
   if (b) b.onclick = () => (history.length > 1 ? history.back() : go('#/home'));
 }
@@ -128,83 +136,70 @@ function viewSetup() {
 }
 
 // ---------------------------------------------------------------- home
+function firstGrapheme(str) {
+  const t = String(str || '').trim();
+  try { if (window.Intl && Intl.Segmenter) return [...new Intl.Segmenter('ta', { granularity: 'grapheme' }).segment(t)][0].segment; } catch (e) { /* fall back */ }
+  const m = t.match(/^[\u0B80-\u0BFF][\u0BBE-\u0BCD\u0BD7]*|^./u);
+  return m ? m[0] : '?';
+}
 function viewHome() {
   const ul = settings.ul;
-  const place = settings.pPlace || DEFAULT_PPLACE;
-  let today = '';
-  try {
-    const t0 = ymdIn(place.tz);
-    const pp = dayPanchang(t0.y, t0.m, t0.d, place.lat, place.lon, place.tz);
-    const hm = (dt) => dt.toLocaleTimeString(ul ? 'ta-IN' : 'en-IN', { timeZone: place.tz, hour: '2-digit', minute: '2-digit' });
-    today = `<a class="today-strip" href="#/panchang"><b>${t0.d} ${MONTHS_FULL[t0.m - 1][ul]} · ${VAARA[pp.weekday][ul]}${pp.tamil ? ` · ${TAMIL_MONTH[pp.tamil.month][ul]} ${pp.tamil.day}` : ''}</b>
-      <span>${NAK[pp.nak[0].raw][ul]} · ${T('rahuNow')} <b>${hm(pp.rahu.start)}–${hm(pp.rahu.end)}</b></span></a>`;
-  } catch (e) { /* no strip */ }
   const L = (en, ta) => (ul ? ta : en);
-  const outer = [
-    { href: '#/form', icon: '＋', label: L('New Jathagam', 'புதிய ஜாதகம்') },
-    { href: '#/saved', icon: '📜', label: L('Saved', 'சேமித்தவை'), sub: profiles.length ? String(profiles.length) : '' },
-    { href: '#/porutham', icon: '💞', label: L('Porutham', 'பொருத்தம்') },
-    { href: '#/life/marriage', icon: '💍', label: L('Marriage', 'திருமணம்') },
-    { href: '#/life/love', icon: '❤️', label: L('Love & Proposals', 'காதல் & வரன்') },
-    { href: '#/life/family', icon: '👨‍👩‍👧', label: L('Family Bond', 'குடும்ப பந்தம்') },
-    { href: '#/life/career', icon: '💼', label: L('Career', 'தொழில்') },
-    { href: '#/panchang', icon: '📅', label: L('Panchangam', 'பஞ்சாங்கம்') },
-    { href: '#/cal', icon: '🗓️', label: L('Calendar', 'நாட்காட்டி') },
-    { href: '#/rasipalan', icon: '🌙', label: L('Rasi Palan', 'ராசி பலன்') },
-    { href: '#/yearly', icon: '📈', label: L('Yearly Palan', 'ஆண்டு பலன்') },
-    { href: '#/muhurtham', icon: '🪔', label: L('Muhurtham', 'முகூர்த்தம்') },
-  ];
-  const inner = [
-    { href: '#/peyarchi', icon: '🪐', label: L('Peyarchi', 'பெயர்ச்சி') },
-    { href: '#/chandra', icon: '⚠️', label: L('Chandra&shy;shtamam', 'சந்திர அஷ்டமம்') },
-    { href: '#/findstar', icon: '🔍', label: L('Find Star', 'நட்சத்திரம் அறிய') },
-    { href: '#/stars', icon: '✨', label: L('27 Stars', '27 நட்சத்திரம்') },
-    { href: '#/baby', icon: '👶', label: L('Baby Names', 'குழந்தை பெயர்') },
-    { href: '#/num', icon: '🔢', label: L('Name Palan', 'பெயர் பலன்') },
-    { href: '#/palm', icon: '✋', label: L('Palmistry', 'கைரேகை') },
-    { href: '#/graha', icon: '☀️', label: L('Navagraham', 'நவக்கிரகம்') },
-  ];
-  shell(T('appName'), `${today}
-    ${wheel(outer, `<div class="k-logo">${LOGO(30)}</div>`, inner)}
-    <p class="hint">${T('tapHome')}</p>`, { back: false, actions: `<a class="icon gear" href="#/settings" aria-label="${T('settings')} · ${ul ? 'உதவி' : 'Help'}">⚙</a>` });
-  wireWheel($('.wheel'));
-}
-
-// highlight the item under the finger / mouse; lifting the finger opens it
-function wireWheel(w) {
-  if (!w) return;
-  let active = null, down = false;
-  const actIc = $('.w-act-ic', w), actLb = $('.w-act-lb', w);
-  const setActive = (el) => {
-    if (el === active) return;
-    if (active) active.classList.remove('active');
-    active = el;
-    w.classList.toggle('has-active', !!el);
-    if (el) {
-      el.classList.add('active');
-      actIc.textContent = el.dataset.icon; actLb.textContent = el.dataset.label;
-      if (down && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* ignore */ } }
-    }
-  };
-  const itemAt = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.closest ? t.closest('.w-item') : null; };
-  w.addEventListener('pointerdown', (e) => { down = true; setActive(itemAt(e)); });
-  w.addEventListener('pointermove', (e) => { if (down || e.pointerType === 'mouse') setActive(itemAt(e)); });
-  w.addEventListener('pointerup', (e) => {
-    const el = itemAt(e) || (e.pointerType !== 'mouse' ? active : null);
-    down = false;
-    if (el) { setActive(el); setTimeout(() => go(el.getAttribute('href')), 140); }
-    else setActive(null);
-  });
-  w.addEventListener('pointercancel', () => { down = false; setActive(null); });
-  w.addEventListener('dragstart', (e) => e.preventDefault());
-  w.addEventListener('contextmenu', (e) => e.preventDefault());
-  w.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') setActive(null); });
-  // pointer events handle navigation; keep keyboard Enter (click with detail 0) working
-  $$('.w-item', w).forEach((a) => {
-    a.addEventListener('click', (e) => { if (e.detail !== 0) e.preventDefault(); });
-    a.addEventListener('focus', () => setActive(a));
-    a.addEventListener('blur', () => { if (active === a) setActive(null); });
-  });
+  const place = settings.pPlace || DEFAULT_PPLACE;
+  let sheet = '';
+  let t0 = null;
+  try {
+    t0 = ymdIn(place.tz);
+    const pp = dayPanchang(t0.y, t0.m, t0.d, place.lat, place.lon, place.tz);
+    const hm = (dt) => dt.toLocaleTimeString(ul ? 'ta-IN' : 'en-IN', { timeZone: place.tz, hour: 'numeric', minute: '2-digit' });
+    const tt = pp.tithi[0];
+    const tithi = tt.raw === 29 ? AMAVASYA[ul] : TITHI[tt.raw % 15][ul];
+    const paksha = tt.raw === 29 ? '' : PAKSHA[tt.raw < 15 ? 0 : 1][ul].split(' (')[0];
+    sheet = `<a class="sheet" href="#/panchang" aria-label="${L('Open today\'s panchangam', 'இன்றைய பஞ்சாங்கம் திறக்க')}">
+      <div class="sheet-bind" aria-hidden="true"><i></i><i></i></div>
+      <div class="sheet-top">
+        <div class="sheet-date"><span class="sheet-num">${t0.d}</span><span class="sheet-mon">${MONTHS_FULL[t0.m - 1][ul]} ${t0.y}</span></div>
+        <div class="sheet-ta">${pp.tamil ? `<span class="sheet-tm">${TAMIL_MONTH[pp.tamil.month][ul]} ${pp.tamil.day}</span><span class="sheet-ty">${tamilYearName(t0.y, t0.m, pp.tamil, ul)} ${ul ? 'வருடம்' : 'year'}</span>` : ''}<span class="sheet-wd">${VAARA[pp.weekday][ul]}</span></div>
+      </div>
+      <div class="sheet-fest" id="hfest"></div>
+      <dl class="sheet-facts">
+        <div><dt>${L('Star', 'நட்சத்திரம்')}</dt><dd>${NAK[pp.nak[0].raw][ul]}${pp.nak[0].until ? `<small>${L('till', '')} ${hm(pp.nak[0].until)}${L('', ' வரை')}</small>` : ''}</dd></div>
+        <div><dt>${L('Tithi', 'திதி')}</dt><dd>${tithi}${paksha ? `<small>${paksha}</small>` : ''}</dd></div>
+        <div class="bad"><dt>${T('rahuNow')}</dt><dd>${hm(pp.rahu.start)} – ${hm(pp.rahu.end)}</dd></div>
+        <div class="bad"><dt>${L('Yamagandam', 'எமகண்டம்')}</dt><dd>${hm(pp.yama.start)} – ${hm(pp.yama.end)}</dd></div>
+      </dl>
+      <span class="sheet-place">${esc(ul ? (place.ta || place.en) : place.en).split(',')[0]}</span>
+    </a>`;
+  } catch (e) { /* no sheet */ }
+  const tile = (href, ic, label, extra = '') => `<a class="tile" href="${href}"><span class="medal">${icon(ic)}</span><span class="tl">${label}</span>${extra}</a>`;
+  const wide = (href, ic, label, desc) => `<a class="wtile" href="${href}"><span class="medal">${icon(ic, 26)}</span><span><b>${label}</b><small>${desc}</small></span></a>`;
+  const people = profiles.slice(0, 3).map((p) => {
+    let r = ''; try { r = RASI[getAnalysis(p).chart.moonRasi][ul].split(' (')[0]; } catch (e) { /* skip */ }
+    return `<a class="person" href="#/chart/${p.id}"><span class="pi">${esc(firstGrapheme(p.name))}</span><span><b>${esc(p.name)}</b><small>${r}</small></span></a>`;
+  }).join('');
+  shell(T('appName'), `${sheet}
+    <section class="grp"><h2>${L('Horoscope', 'ஜாதகம்')}</h2>
+      ${people ? `<div class="people">${people}</div>` : ''}
+      <div class="tiles">${tile('#/form', 'plus', L('New jathagam', 'புதிய ஜாதகம்'))}${tile('#/saved', 'scroll', L('Saved', 'சேமித்தவை'), profiles.length ? `<span class="cnt">${profiles.length}</span>` : '')}${tile('#/porutham', 'rings', L('Porutham', 'பொருத்தம்'))}${tile('#/findstar', 'search', L('Find your star', 'நட்சத்திரம் அறிய'))}</div></section>
+    <section class="grp"><h2>${L('Life readings', 'வாழ்க்கை பலன்கள்')}</h2>
+      <div class="wtiles">
+        ${wide('#/life/marriage', 'ring', L('Marriage', 'திருமணம்'), L('Partner, timing, doshas', 'துணை, காலம், தோஷம்'))}
+        ${wide('#/life/love', 'heart', L('Love & proposals', 'காதல் & வரன்'), L('Love marriage, good months', 'காதல் திருமணம், நல்ல மாதங்கள்'))}
+        ${wide('#/life/family', 'family', L('Family bond', 'குடும்ப பந்தம்'), L('Parents, siblings, children', 'பெற்றோர், சகோதரர், குழந்தைகள்'))}
+        ${wide('#/life/career', 'briefcase', L('Career', 'தொழில்'), L('Job or business, money', 'வேலையா தொழிலா, பணம்'))}
+      </div></section>
+    <section class="grp"><h2>${L('Days & timing', 'நாள் & காலம்')}</h2>
+      <div class="tiles">${tile('#/panchang', 'almanac', L('Panchangam', 'பஞ்சாங்கம்'))}${tile('#/cal', 'calendar', L('Calendar', 'நாட்காட்டி'))}${tile('#/rasipalan', 'moon', L('Rasi palan', 'ராசி பலன்'))}${tile('#/yearly', 'year', L('Yearly palan', 'ஆண்டு பலன்'))}${tile('#/peyarchi', 'saturn', L('Peyarchi', 'பெயர்ச்சி'))}${tile('#/chandra', 'shadowmoon', L('Chandrash&shy;tamam', 'சந்திர அஷ்டமம்'))}${tile('#/muhurtham', 'lamp', L('Muhurtham', 'முகூர்த்தம்'))}</div></section>
+    <section class="grp"><h2>${L('More', 'மேலும்')}</h2>
+      <div class="tiles">${tile('#/baby', 'baby', L('Baby names', 'குழந்தை பெயர்'))}${tile('#/num', 'name', L('Name palan', 'பெயர் பலன்'))}${tile('#/palm', 'hand', L('Palmistry', 'கைரேகை'))}${tile('#/stars', 'stars', L('27 stars', '27 நட்சத்திரம்'))}${tile('#/graha', 'sun', L('Navagraham', 'நவக்கிரகம்'))}</div></section>`, { back: false, nav: 'home' });
+  // today's festivals (calendar engine, cached per month) — filled after the screen is shown
+  if (t0) setTimeout(() => {
+    const el = $('#hfest'); if (!el) return;
+    try {
+      const d = monthDays(t0.y, t0.m, place).find((x) => x.d === t0.d);
+      if (d && d.fest.length) { el.innerHTML = d.fest.slice(0, 2).map((f) => FEST_NAME(f, ul)).join('<br>'); el.classList.add('on'); }
+    } catch (e) { /* skip */ }
+  }, 30);
 }
 
 function viewSaved() {
