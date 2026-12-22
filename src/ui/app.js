@@ -23,12 +23,13 @@ import {
 import { PALM, palmSVG, palmReadingHTML, namePalan, namePalanHTML, loadPhoto, enhancePalm, palmReportBody } from './features3.js';
 import { monthDays, muhurthamDays } from '../engine/calendar.js';
 import { PALM_ONLINE_URL, PALM_APP_TOKEN } from '../config.js';
+import { LIFE_VIEWS, LIFE_TITLE } from './features4.js';
 import { siderealLon, A as ASTRO } from '../engine/astro.js';
 import { localToUtc } from '../engine/time.js';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const LOGO = (size) => `<svg viewBox="0 0 512 512" width="${size}" height="${size}" aria-hidden="true" class="logo-svg"><rect width="512" height="512" rx="112" fill="#7C1D1D"/><g stroke="#E0A526" stroke-width="14" fill="none"><rect x="88" y="88" width="336" height="336"/><line x1="88" y1="172" x2="424" y2="172"/><line x1="88" y1="340" x2="424" y2="340"/><line x1="172" y1="88" x2="172" y2="424"/><line x1="340" y1="88" x2="340" y2="424"/><line x1="256" y1="88" x2="256" y2="172"/><line x1="256" y1="340" x2="256" y2="424"/><line x1="88" y1="256" x2="172" y2="256"/><line x1="340" y1="256" x2="424" y2="256"/><line x1="176" y1="122" x2="206" y2="92" stroke-width="9"/></g><rect x="179" y="179" width="154" height="154" fill="#5A1212"/><circle cx="256" cy="256" r="38" fill="#F6D77A"/></svg>`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -62,7 +63,7 @@ const routes = {
   setup: viewSetup, home: viewHome, form: viewForm, chart: viewChart, porutham: viewPorutham, settings: viewSettings, panchang: viewPanchang,
   saved: viewSaved, about: viewAbout, rasipalan: () => viewRasiFeature('rasipalan'), chandra: () => viewRasiFeature('chandra'),
   peyarchi: () => viewRasiFeature('peyarchi'), graha: viewGraha, stars: viewStars, num: viewNum,
-  cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'), palm: viewPalm,
+  life: viewLife, cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'), palm: viewPalm,
 };
 function go(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
 function render() {
@@ -143,16 +144,20 @@ function viewHome() {
     { href: '#/form', icon: '＋', label: L('New Jathagam', 'புதிய ஜாதகம்') },
     { href: '#/saved', icon: '📜', label: L('Saved', 'சேமித்தவை'), sub: profiles.length ? String(profiles.length) : '' },
     { href: '#/porutham', icon: '💞', label: L('Porutham', 'பொருத்தம்') },
+    { href: '#/life/marriage', icon: '💍', label: L('Marriage', 'திருமணம்') },
+    { href: '#/life/love', icon: '❤️', label: L('Love & Proposals', 'காதல் & வரன்') },
+    { href: '#/life/family', icon: '👨‍👩‍👧', label: L('Family Bond', 'குடும்ப பந்தம்') },
+    { href: '#/life/career', icon: '💼', label: L('Career', 'தொழில்') },
     { href: '#/panchang', icon: '📅', label: L('Panchangam', 'பஞ்சாங்கம்') },
     { href: '#/cal', icon: '🗓️', label: L('Calendar', 'நாட்காட்டி') },
     { href: '#/rasipalan', icon: '🌙', label: L('Rasi Palan', 'ராசி பலன்') },
     { href: '#/yearly', icon: '📈', label: L('Yearly Palan', 'ஆண்டு பலன்') },
-    { href: '#/peyarchi', icon: '🪐', label: L('Peyarchi', 'பெயர்ச்சி') },
-    { href: '#/muhurtham', icon: '💍', label: L('Muhurtham', 'முகூர்த்தம்') },
-    { href: '#/findstar', icon: '🔍', label: L('Find Star', 'நட்சத்திரம் அறிய') },
+    { href: '#/muhurtham', icon: '🪔', label: L('Muhurtham', 'முகூர்த்தம்') },
   ];
   const inner = [
+    { href: '#/peyarchi', icon: '🪐', label: L('Peyarchi', 'பெயர்ச்சி') },
     { href: '#/chandra', icon: '⚠️', label: L('Chandra&shy;shtamam', 'சந்திர அஷ்டமம்') },
+    { href: '#/findstar', icon: '🔍', label: L('Find Star', 'நட்சத்திரம் அறிய') },
     { href: '#/stars', icon: '✨', label: L('27 Stars', '27 நட்சத்திரம்') },
     { href: '#/baby', icon: '👶', label: L('Baby Names', 'குழந்தை பெயர்') },
     { href: '#/num', icon: '🔢', label: L('Name Palan', 'பெயர் பலன்') },
@@ -734,6 +739,34 @@ function poruthamReportBody(b, g, r, lg) {
 }
 
 // ---------------------------------------------------------------- daily panchangam
+// ---------------------------------------------------------------- life topics: family bond, career, marriage, love & proposals
+function viewLife(topic) {
+  const ul = settings.ul, pl = settings.pl;
+  const t = LIFE_TITLE[topic] ? topic : 'family';
+  const title = LIFE_TITLE[t][ul];
+  if (!profiles.length) {
+    shell(title, `<section class="card center"><div class="pc-ic">📜</div>
+      <h3>${ul ? 'முதலில் ஒரு ஜாதகம் தேவை' : 'First, a horoscope is needed'}</h3>
+      <p>${ul ? 'இந்தப் பலன் பிறந்த தேதி, நேரம், ஊரைக் கொண்டு கணிக்கப்படுகிறது. ஒரு ஜாதகத்தை உருவாக்கிச் சேமித்துவிட்டு இங்கே திரும்பி வாருங்கள்.' : 'This reading is worked out from the date, time and place of birth. Create and save a horoscope, then come back here.'}</p>
+      <a class="btn primary wide" href="#/form">＋ ${T('newChart')}</a></section>`);
+    return;
+  }
+  const id = profiles.some((p) => p.id === settings.lifeProfile) ? settings.lifeProfile : profiles[0].id;
+  shell(title, `<section class="card"><label for="lp">${ul ? 'யாருடைய ஜாதகம்?' : 'Whose horoscope?'}</label>
+      <select id="lp">${profiles.map((p) => `<option value="${p.id}"${p.id === id ? ' selected' : ''}>${esc(p.name)} · ${String(p.d).padStart(2, '0')}-${String(p.m).padStart(2, '0')}-${p.y}</option>`).join('')}</select>
+      <p class="small"><a href="#/form">＋ ${ul ? 'வேறு ஒருவரின் ஜாதகம் சேர்க்க' : 'Add another person\'s horoscope'}</a></p></section>
+    <div id="lout"><div class="spinner"></div></div>`);
+  $('#lp').onchange = (e) => { settings.lifeProfile = e.target.value; saveSettings(); viewLife(t); };
+  setTimeout(() => {
+    const out = $('#lout'); if (!out) return;
+    try {
+      const p = profiles.find((x) => x.id === id);
+      const { an } = getAnalysis(p);
+      out.innerHTML = LIFE_VIEWS[t](an, ul, pl) + `<p class="center"><a class="btn" href="#/chart/${p.id}">📜 ${ul ? 'முழு ஜாதகத்தைத் திறக்க' : 'Open the full horoscope'}</a></p>`;
+    } catch (e) { out.innerHTML = `<div class="card err">⚠ ${esc(e.message)}</div>`; }
+  }, 20);
+}
+
 // ---------------------------------------------------------------- calendar (Tamil / English) with festivals and tarabalam
 const starPick = () => (Number.isInteger(settings.myStar) ? settings.myStar : null);
 const ymdKey = (o) => `${o.y}-${o.m}-${o.d}`;

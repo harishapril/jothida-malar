@@ -4,7 +4,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !define APPNAME "Jothida Malar"
-!define APPVER "1.4.0"
+!define APPVER "1.5.0"
 !define REGKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\JothidaMalar"
 
 Name "${APPNAME}"

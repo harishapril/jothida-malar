@@ -383,3 +383,16 @@ select { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line
 .wheel:not(.two) .w-item { width: 21.5%; }
 .wheel:not(.two) .w-ic { font-size: clamp(1.15rem, 6vw, 1.9rem); }
 .wheel:not(.two) .w-lb { font-size: clamp(.56rem, 2.7vw, .8rem); }
+/* life topics (1.5.0) */
+.lrow { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.lrow:last-child { border-bottom: 0; }
+.lrow-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lrow p { margin: 4px 0; }
+table.grid tr.hl td { background: var(--good-bg); font-weight: 700; }
+.pc-ic { font-size: 2.6rem; line-height: 1.1; }
+.wheel.two .w-out { width: 17.5%; }
+.wheel.two .w-in { width: 13.8%; }
+.wheel.two { width: min(calc(100% + 20px), 480px); margin-left: auto; margin-right: auto; position: relative; left: 0; }
+@media (max-width: 420px) { .wheel.two { margin-left: -10px; margin-right: -10px; width: calc(100% + 20px); } }
+.wheel.two .w-out .w-lb { font-size: clamp(.54rem, 2.6vw, .74rem); }
+.wheel.two .w-in .w-lb { font-size: clamp(.5rem, 2.35vw, .66rem); }

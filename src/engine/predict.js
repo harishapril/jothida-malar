@@ -501,6 +501,7 @@ export function yearText(an, y, lg) {
 export const EVENT_TITLES = {
   marriage: ['Marriage', 'திருமணம்'], children: ['Children', 'குழந்தைப் பேறு'], career: ['Job / promotion / business growth', 'வேலை / பதவி உயர்வு / தொழில் வளர்ச்சி'],
   property: ['House, land or vehicle', 'வீடு, நிலம், வாகனம்'], foreign: ['Foreign travel / settlement', 'வெளிநாட்டுப் பயணம் / குடியேற்றம்'], education: ['Higher education success', 'உயர்கல்வி வெற்றி'],
+  love: ['Love, proposals & alliances', 'காதல், வரன், சம்பந்தம்'],
 };
 export function eventWindows(an, topic, fromDate = null) {
   const c = an.chart;
@@ -514,6 +515,7 @@ export function eventWindows(an, topic, fromDate = null) {
     property: { lords: [an.houseLord(4), 2, 5, ...occ(4)], ages: [25, 65], house: 4 },
     foreign: { lords: [an.houseLord(12), 7, an.houseLord(9), ...occ(12)], ages: [18, 60], house: 12 },
     education: { lords: [an.houseLord(4), an.houseLord(5), 3, 4, ...occ(5)], ages: [15, 27], house: 5 },
+    love: { lords: [an.houseLord(5), an.houseLord(7), 5, 1, ...occ(5), ...occ(7)], ages: [17, 45], house: 5 },
   }[topic];
   const mt = monthlyTransits(an);
   const birthMs = c.utc.getTime();
