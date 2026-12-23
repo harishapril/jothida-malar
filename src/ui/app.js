@@ -25,13 +25,16 @@ import { monthDays, muhurthamDays, FEST } from '../engine/calendar.js';
 const FEST_NAME = (f, ul) => FEST[f].name[ul];
 import { LIFE_VIEWS, LIFE_TITLE } from './features4.js';
 import { icon } from './icons.js';
+import { cardFace, cardBack, readingHTML, TAROT_NOTE } from './tarot.js';
+import { drawSpread } from '../engine/tarot.js';
+import { SPREADS } from '../data/tarot.js';
 import { tamilYearName } from './features2.js';
 import { siderealLon, A as ASTRO } from '../engine/astro.js';
 import { localToUtc } from '../engine/time.js';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const LOGO = (size) => `<svg viewBox="0 0 512 512" width="${size}" height="${size}" aria-hidden="true" class="logo-svg"><rect width="512" height="512" rx="112" fill="#7C1D1D"/><g stroke="#E0A526" stroke-width="14" fill="none"><rect x="88" y="88" width="336" height="336"/><line x1="88" y1="172" x2="424" y2="172"/><line x1="88" y1="340" x2="424" y2="340"/><line x1="172" y1="88" x2="172" y2="424"/><line x1="340" y1="88" x2="340" y2="424"/><line x1="256" y1="88" x2="256" y2="172"/><line x1="256" y1="340" x2="256" y2="424"/><line x1="88" y1="256" x2="172" y2="256"/><line x1="340" y1="256" x2="424" y2="256"/><line x1="176" y1="122" x2="206" y2="92" stroke-width="9"/></g><rect x="179" y="179" width="154" height="154" fill="#5A1212"/><circle cx="256" cy="256" r="38" fill="#F6D77A"/></svg>`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -65,7 +68,7 @@ const routes = {
   setup: viewSetup, home: viewHome, form: viewForm, chart: viewChart, porutham: viewPorutham, settings: viewSettings, panchang: viewPanchang,
   saved: viewSaved, about: viewAbout, rasipalan: () => viewRasiFeature('rasipalan'), chandra: () => viewRasiFeature('chandra'),
   peyarchi: () => viewRasiFeature('peyarchi'), graha: viewGraha, stars: viewStars, num: viewNum,
-  life: viewLife, cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'),
+  life: viewLife, tarot: viewTarot, cal: viewCal, muhurtham: viewMuhurtham, baby: viewBaby, findstar: viewFindStar, yearly: () => viewRasiFeature('yearly'),
 };
 function go(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
 function render() {
@@ -73,6 +76,7 @@ function render() {
   document.body.classList.toggle('ta', settings.ul === 1);
   if (!settings.setup) return viewSetup();
   const [name, arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (name !== 'tarot') tarot = null; // a new visit to Tarot starts at the spread choice
   (routes[name] || viewHome)(arg);
   window.scrollTo(0, 0);
 }
@@ -190,7 +194,7 @@ function viewHome() {
     <section class="grp"><h2>${L('Days & timing', 'நாள் & காலம்')}</h2>
       <div class="tiles">${tile('#/panchang', 'almanac', L('Panchangam', 'பஞ்சாங்கம்'))}${tile('#/cal', 'calendar', L('Calendar', 'நாட்காட்டி'))}${tile('#/rasipalan', 'moon', L('Rasi palan', 'ராசி பலன்'))}${tile('#/yearly', 'year', L('Yearly palan', 'ஆண்டு பலன்'))}${tile('#/peyarchi', 'saturn', L('Peyarchi', 'பெயர்ச்சி'))}${tile('#/chandra', 'shadowmoon', L('Chandrash&shy;tamam', 'சந்திர அஷ்டமம்'))}${tile('#/muhurtham', 'lamp', L('Muhurtham', 'முகூர்த்தம்'))}</div></section>
     <section class="grp"><h2>${L('More', 'மேலும்')}</h2>
-      <div class="tiles">${tile('#/baby', 'baby', L('Baby names', 'குழந்தை பெயர்'))}${tile('#/num', 'name', L('Name palan', 'பெயர் பலன்'))}${tile('#/stars', 'stars', L('27 stars', '27 நட்சத்திரம்'))}${tile('#/graha', 'sun', L('Navagraham', 'நவக்கிரகம்'))}</div></section>`, { back: false, nav: 'home' });
+      <div class="tiles">${tile('#/baby', 'baby', L('Baby names', 'குழந்தை பெயர்'))}${tile('#/num', 'name', L('Name palan', 'பெயர் பலன்'))}${tile('#/tarot', 'cards', L('Tarot', 'டாரோ அட்டை'))}${tile('#/stars', 'stars', L('27 stars', '27 நட்சத்திரம்'))}${tile('#/graha', 'sun', L('Navagraham', 'நவக்கிரகம்'))}</div></section>`, { back: false, nav: 'home' });
   // today's festivals (calendar engine, cached per month) — filled after the screen is shown
   if (t0) setTimeout(() => {
     const el = $('#hfest'); if (!el) return;
@@ -732,6 +736,63 @@ function poruthamReportBody(b, g, r, lg) {
 }
 
 // ---------------------------------------------------------------- daily panchangam
+// ---------------------------------------------------------------- tarot
+let tarot = null; // { spread, q, cards:[{id,rev}], open:Set, at }
+function viewTarot() {
+  const ul = settings.ul, pl = settings.pl;
+  const L = (en, ta) => (ul ? ta : en);
+  const title = L('Tarot reading', 'டாரோ வாசிப்பு');
+  if (!tarot) {
+    const sel = settings.tarotSpread && SPREADS[settings.tarotSpread] ? settings.tarotSpread : 'ppf';
+    const last = settings.tarotLast;
+    shell(title, `<section class="card">
+        <h3>${L('Choose a spread', 'வாசிப்பு முறையைத் தேர்ந்தெடுங்கள்')}</h3>
+        <div class="spreads">${Object.entries(SPREADS).map(([k, sp]) => `<label class="spread${k === sel ? ' on' : ''}"><input type="radio" name="sp" value="${k}"${k === sel ? ' checked' : ''}>
+          <span><b>${sp.n[ul]}</b><small>${sp.d[ul]}</small></span><span class="spn">${sp.pos.length}</span></label>`).join('')}</div>
+        <label for="tq">${L('Your question (optional, but it focuses the reading)', 'உங்கள் கேள்வி (விருப்பம்; வாசிப்பைக் கூர்மையாக்கும்)')}</label>
+        <textarea id="tq" rows="2" maxlength="200" placeholder="${L('e.g. Will the new job work out for me?', 'எ.கா. புதிய வேலை எனக்குச் சரியாக அமையுமா?')}"></textarea>
+        <label class="chk"><input type="checkbox" id="trev" ${settings.tarotNoRev ? '' : 'checked'}> ${L('Include reversed cards (traditional, more detailed)', 'தலைகீழ் அட்டைகளையும் சேர்க்கவும் (பாரம்பரியம், விரிவானது)')}</label>
+        <p class="small muted">${L('Hold your question in mind, then shuffle.', 'உங்கள் கேள்வியை மனதில் நிறுத்தி, பிறகு கலக்குங்கள்.')}</p>
+        <button class="btn primary wide" id="tgo">${L('Shuffle and draw', 'கலக்கி அட்டைகளை எடு')}</button></section>
+      ${last ? `<section class="card"><h3>${L('Your last reading', 'உங்கள் கடைசி வாசிப்பு')}</h3><p class="small">${SPREADS[last.spread].n[ul]}${last.q ? ` — “${esc(last.q)}”` : ''}</p><button class="btn wide" id="tlast">${L('Open last reading', 'கடைசி வாசிப்பைத் திற')}</button></section>` : ''}
+      <p class="muted small">${esc(TAROT_NOTE[pl])}</p>`);
+    $$('.spread input').forEach((r) => { r.onchange = () => { $$('.spread').forEach((x) => x.classList.toggle('on', x.contains(r) && r.checked)); settings.tarotSpread = r.value; saveSettings(); }; });
+    $('#tgo').onclick = () => {
+      const spread = ($('.spread input:checked') || {}).value || 'ppf';
+      const rev = $('#trev').checked; settings.tarotNoRev = !rev; saveSettings();
+      tarot = { spread, q: $('#tq').value.trim(), cards: drawSpread(spread, rev), open: new Set(), at: Date.now() };
+      viewTarot();
+    };
+    const lb = $('#tlast'); if (lb) lb.onclick = () => { tarot = { ...last, open: new Set(last.cards.map((_, i) => i)) }; viewTarot(); };
+    return;
+  }
+  const sp = SPREADS[tarot.spread];
+  const all = tarot.open.size === tarot.cards.length;
+  shell(title, `<section class="card"><h3>${sp.n[ul]}</h3>${tarot.q ? `<p class="tq">“${esc(tarot.q)}”</p>` : ''}
+      <p class="small muted">${all ? L('All cards are turned. Your reading is below.', 'எல்லா அட்டைகளும் திருப்பப்பட்டன. உங்கள் வாசிப்பு கீழே.') : L('Tap each card to turn it over.', 'ஒவ்வொரு அட்டையையும் தொட்டுத் திருப்புங்கள்.')}</p>
+      <div class="tspread n${tarot.cards.length}">${tarot.cards.map((c, i) => `<button type="button" class="tslot${tarot.open.has(i) ? ' open' : ''}" data-i="${i}" aria-label="${sp.pos[i][0][ul]}">
+        <span class="tflip"><span class="tf tb">${cardBack()}</span><span class="tf tfr">${cardFace(c.id, ul, c.rev)}</span></span><span class="tpos">${sp.pos[i][0][ul]}</span></button>`).join('')}</div>
+      ${all ? '' : `<button class="btn wide" id="tall">${L('Turn over all cards', 'எல்லா அட்டைகளையும் திருப்பு')}</button>`}</section>
+    <div id="tread"></div>
+    <div class="dl-row"><button class="btn primary" id="tnew">${L('New reading', 'புதிய வாசிப்பு')}</button></div>
+    <p class="muted small">${esc(TAROT_NOTE[pl])}</p>`);
+  const showReading = (scroll) => {
+    const r = { spread: tarot.spread, q: tarot.q, cards: tarot.cards, at: tarot.at };
+    settings.tarotLast = r; saveSettings();
+    $('#tread').innerHTML = readingHTML(r, ul, pl);
+    const ta = $('#tall'); if (ta) ta.remove();
+    if (scroll) setTimeout(() => $('#tread').scrollIntoView({ behavior: 'smooth', block: 'start' }), 650);
+  };
+  $$('.tslot').forEach((b) => { b.onclick = () => {
+    const i = +b.dataset.i; if (tarot.open.has(i)) return;
+    tarot.open.add(i); b.classList.add('open');
+    if (tarot.open.size === tarot.cards.length) showReading(true);
+  }; });
+  const ta = $('#tall'); if (ta) ta.onclick = () => { tarot.cards.forEach((_, i) => tarot.open.add(i)); $$('.tslot').forEach((x) => x.classList.add('open')); showReading(true); };
+  $('#tnew').onclick = () => { tarot = null; viewTarot(); window.scrollTo(0, 0); };
+  if (all) showReading(false);
+}
+
 // ---------------------------------------------------------------- life topics: family bond, career, marriage, love & proposals
 function viewLife(topic) {
   const ul = settings.ul, pl = settings.pl;

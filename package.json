@@ -1,6 +1,6 @@
 {
   "name": "jothida-malar",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Rasi Kattam - offline Tamil/English Vedic astrology app",
   "main": "index.js",
   "scripts": {
