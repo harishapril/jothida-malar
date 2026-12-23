@@ -34,7 +34,7 @@ import { localToUtc } from '../engine/time.js';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
-const VERSION = '1.7.0';
+const VERSION = '1.7.1';
 const LOGO = (size) => `<svg viewBox="0 0 512 512" width="${size}" height="${size}" aria-hidden="true" class="logo-svg"><rect width="512" height="512" rx="112" fill="#7C1D1D"/><g stroke="#E0A526" stroke-width="14" fill="none"><rect x="88" y="88" width="336" height="336"/><line x1="88" y1="172" x2="424" y2="172"/><line x1="88" y1="340" x2="424" y2="340"/><line x1="172" y1="88" x2="172" y2="424"/><line x1="340" y1="88" x2="340" y2="424"/><line x1="256" y1="88" x2="256" y2="172"/><line x1="256" y1="340" x2="256" y2="424"/><line x1="88" y1="256" x2="172" y2="256"/><line x1="340" y1="256" x2="424" y2="256"/><line x1="176" y1="122" x2="206" y2="92" stroke-width="9"/></g><rect x="179" y="179" width="154" height="154" fill="#5A1212"/><circle cx="256" cy="256" r="38" fill="#F6D77A"/></svg>`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -47,6 +47,8 @@ const store = {
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* memory only */ } },
 };
 let settings = store.get('jt.settings', { ul: 1, pl: 1, setup: false });
+// tarot readings are no longer kept: remove one saved by version 1.7.0
+if (settings.tarotLast) { delete settings.tarotLast; store.set('jt.settings', settings); }
 let profiles = store.get('jt.profiles', []);
 const saveSettings = () => store.set('jt.settings', settings);
 const saveProfiles = () => store.set('jt.profiles', profiles);
@@ -737,14 +739,13 @@ function poruthamReportBody(b, g, r, lg) {
 
 // ---------------------------------------------------------------- daily panchangam
 // ---------------------------------------------------------------- tarot
-let tarot = null; // { spread, q, cards:[{id,rev}], open:Set, at }
+let tarot = null; // { spread, q, cards:[{id,rev}], open:Set, at } — in memory only; readings are never stored
 function viewTarot() {
   const ul = settings.ul, pl = settings.pl;
   const L = (en, ta) => (ul ? ta : en);
   const title = L('Tarot reading', 'டாரோ வாசிப்பு');
   if (!tarot) {
     const sel = settings.tarotSpread && SPREADS[settings.tarotSpread] ? settings.tarotSpread : 'ppf';
-    const last = settings.tarotLast;
     shell(title, `<section class="card">
         <h3>${L('Choose a spread', 'வாசிப்பு முறையைத் தேர்ந்தெடுங்கள்')}</h3>
         <div class="spreads">${Object.entries(SPREADS).map(([k, sp]) => `<label class="spread${k === sel ? ' on' : ''}"><input type="radio" name="sp" value="${k}"${k === sel ? ' checked' : ''}>
@@ -754,7 +755,7 @@ function viewTarot() {
         <label class="chk"><input type="checkbox" id="trev" ${settings.tarotNoRev ? '' : 'checked'}> ${L('Include reversed cards (traditional, more detailed)', 'தலைகீழ் அட்டைகளையும் சேர்க்கவும் (பாரம்பரியம், விரிவானது)')}</label>
         <p class="small muted">${L('Hold your question in mind, then shuffle.', 'உங்கள் கேள்வியை மனதில் நிறுத்தி, பிறகு கலக்குங்கள்.')}</p>
         <button class="btn primary wide" id="tgo">${L('Shuffle and draw', 'கலக்கி அட்டைகளை எடு')}</button></section>
-      ${last ? `<section class="card"><h3>${L('Your last reading', 'உங்கள் கடைசி வாசிப்பு')}</h3><p class="small">${SPREADS[last.spread].n[ul]}${last.q ? ` — “${esc(last.q)}”` : ''}</p><button class="btn wide" id="tlast">${L('Open last reading', 'கடைசி வாசிப்பைத் திற')}</button></section>` : ''}
+      <p class="muted small">🔒 ${L('Readings are not saved — when you leave this screen, the reading is gone.', 'வாசிப்புகள் சேமிக்கப்படுவதில்லை — இந்தத் திரையை விட்டு வெளியேறினால் வாசிப்பு மறைந்துவிடும்.')}</p>
       <p class="muted small">${esc(TAROT_NOTE[pl])}</p>`);
     $$('.spread input').forEach((r) => { r.onchange = () => { $$('.spread').forEach((x) => x.classList.toggle('on', x.contains(r) && r.checked)); settings.tarotSpread = r.value; saveSettings(); }; });
     $('#tgo').onclick = () => {
@@ -763,7 +764,6 @@ function viewTarot() {
       tarot = { spread, q: $('#tq').value.trim(), cards: drawSpread(spread, rev), open: new Set(), at: Date.now() };
       viewTarot();
     };
-    const lb = $('#tlast'); if (lb) lb.onclick = () => { tarot = { ...last, open: new Set(last.cards.map((_, i) => i)) }; viewTarot(); };
     return;
   }
   const sp = SPREADS[tarot.spread];
@@ -777,8 +777,7 @@ function viewTarot() {
     <div class="dl-row"><button class="btn primary" id="tnew">${L('New reading', 'புதிய வாசிப்பு')}</button></div>
     <p class="muted small">${esc(TAROT_NOTE[pl])}</p>`);
   const showReading = (scroll) => {
-    const r = { spread: tarot.spread, q: tarot.q, cards: tarot.cards, at: tarot.at };
-    settings.tarotLast = r; saveSettings();
+    const r = { spread: tarot.spread, q: tarot.q, cards: tarot.cards, at: tarot.at }; // kept in memory only, never saved
     $('#tread').innerHTML = readingHTML(r, ul, pl);
     const ta = $('#tall'); if (ta) ta.remove();
     if (scroll) setTimeout(() => $('#tread').scrollIntoView({ behavior: 'smooth', block: 'start' }), 650);

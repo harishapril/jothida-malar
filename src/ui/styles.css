@@ -480,3 +480,13 @@ textarea { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #dcc9a
 .tans-big { font-family: var(--serif); font-size: 2rem; margin: 0; }
 .tans.t-yes .tans-big { color: var(--good); } .tans.t-no .tans-big { color: var(--bad); } .tans.t-wait .tans-big { color: var(--mid); }
 @media (prefers-reduced-motion: reduce) { .tf { transition: none; } }
+/* detailed tarot explanations */
+.tread { display: block; }
+.tr-head { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: start; }
+.tr-card { width: 84px; }
+.tr-kind { font-size: .76rem; color: var(--muted); margin: 2px 0 0; line-height: 1.35; }
+.tr-dl { margin: 10px 0 0; }
+.tr-dl dt { font-size: .78rem; font-weight: 600; color: var(--maroon); margin-top: 8px; }
+.tr-dl dd { margin: 2px 0 0; }
+.tstory { font-size: 1rem; line-height: 1.75; }
+.tstory b { color: var(--maroon-d); }

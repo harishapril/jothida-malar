@@ -1,7 +1,8 @@
 // Tarot screens: original card faces (SVG), spread choice, reading and analysis.
 import { esc } from './views.js';
-import { MAJOR, SUITS, RANKS, SPREADS } from '../data/tarot.js';
-import { cardInfo, analyzeDraw } from '../engine/tarot.js';
+import { MAJOR, SUITS, RANKS, SPREADS, MAJOR_DESC, MAJOR_ADVICE, MAJOR_ASTRO, ELEMENTS, NUMBER_MEANING, SUIT_DETAIL, MAJOR_TIME, REVERSED_NOTE } from '../data/tarot.js';
+import { RASI, PLANET } from '../data/names.js';
+import { cardInfo, analyzeDraw, cardValue } from '../engine/tarot.js';
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 const SUIT_COL = ['#b0581c', '#2b6a8a', '#525866', '#a77a1e'];
@@ -124,27 +125,95 @@ const ANSWER = {
   wait: [['Not yet — wait', 'இப்போது இல்லை — காத்திருங்கள்'], ['The answer is unclear or depends on timing; ask again later.', 'பதில் தெளிவில்லை அல்லது காலத்தைப் பொறுத்தது; பின்னர் மீண்டும் கேளுங்கள்.']],
 };
 
+// positions whose card speaks about what is coming (timing is shown for these)
+const FUTURE_POS = { one: [0], yesno: [0], ppf: [2], love: [3], career: [3], celtic: [5, 9] };
+// how the cards are woven into one story, per spread ({0}, {1}… are the cards in order)
+const STORY = {
+  ppf: ['Your past was shaped by {0}. That has led to where you stand now: {1}. If things continue on this path, the cards point towards {2}.',
+    'உங்கள் கடந்த காலத்தை {0} வடிவமைத்தது. அதுவே இப்போதைய நிலைக்குக் கொண்டு வந்துள்ளது: {1}. இதே பாதையில் சென்றால், அட்டைகள் {2} நோக்கிச் சுட்டுகின்றன.'],
+  love: ['You come into this relationship with {0}, while the other person shows {1}. What the bond between you needs is {2}, and it is heading towards {3}.',
+    'நீங்கள் இந்த உறவுக்குள் {0} உடன் வருகிறீர்கள்; மற்றவரிடம் {1} தெரிகிறது. உங்கள் இருவருக்கும் இடையிலான பந்தத்துக்குத் தேவையானது {2}; உறவு {3} நோக்கிச் செல்கிறது.'],
+  career: ['Your work and money situation now is {0}. The main obstacle is {1}. The cards advise {2}, and the likely result is {3}.',
+    'இப்போதைய உங்கள் வேலை / பண நிலைமை {0}. முக்கியத் தடை {1}. அட்டைகளின் அறிவுரை {2}; வாய்ப்புள்ள முடிவு {3}.'],
+  celtic: ['At the heart of the matter is {0}, crossed by the challenge of {1}. Its deeper root lies in {2}, while what you are aiming for is {3}. What is passing away is {4}; what comes next is {5}. You yourself bring {6}, the people and influences around you show {7}, and your hopes and fears are reflected in {8}. All of this leads to the final outcome: {9}.',
+    'விஷயத்தின் மையத்தில் {0} உள்ளது; அதை {1} என்ற சவால் குறுக்கிடுகிறது. அதன் ஆழமான வேர் {2}-ல் உள்ளது; நீங்கள் இலக்காகக் கொள்வது {3}. விலகிச் செல்வது {4}; அடுத்து வருவது {5}. நீங்கள் கொண்டு வருவது {6}; உங்களைச் சுற்றியுள்ளவர்களும் தாக்கங்களும் {7} காட்டுகின்றன; உங்கள் நம்பிக்கைகளும் பயங்களும் {8}-ல் தெரிகின்றன. இவை அனைத்தும் இறுதி முடிவான {9}-க்கு இட்டுச் செல்கின்றன.'],
+};
+const CELTIC_PAIRS = [
+  [0, 1, ['The situation and its challenge', 'நிலைமையும் அதன் சவாலும்']],
+  [2, 4, ['The root and the goal', 'வேரும் இலக்கும்']],
+  [3, 5, ['From the recent past to the near future', 'சமீப காலத்திலிருந்து அருகிலுள்ள எதிர்காலத்துக்கு']],
+  [6, 9, ['Your attitude and where it leads', 'உங்கள் மனநிலையும் அது கொண்டு செல்லும் இடமும்']],
+];
+const toneWord = (v, ul) => (v >= 0.5 ? (ul ? 'சாதகம்' : 'supportive') : v <= -0.3 ? (ul ? 'சவால்' : 'challenging') : (ul ? 'நடுநிலை' : 'neutral'));
+const tpl = (t, args) => t.replace(/\{(\d)\}/g, (_, i) => args[+i]);
+
+function astroLine(id, ul) {
+  const [kind, i] = MAJOR_ASTRO[id];
+  if (kind === 'rasi') return ul ? `ஜோதிடத் தொடர்பு: ${RASI[i][1].split(' (')[0]} ராசி` : `Astrological link: ${RASI[i][0]} (zodiac sign)`;
+  if (kind === 'graha') return ul ? `ஜோதிடத் தொடர்பு: ${PLANET[i][1]} கிரகம்` : `Astrological link: ${PLANET[i][0]} (planet)`;
+  return ul ? `தொடர்புடைய தத்துவம்: ${ELEMENTS[i][1]}` : `Linked element: ${ELEMENTS[i][0]}`;
+}
+function cardDetail(c, i, sp, spreadKey, ul, pl) {
+  const ci = cardInfo(c.id), d = ci.data, pos = sp.pos[i];
+  const meaning = (c.rev ? d.rev : d.up)[pl];
+  const kind = ci.major
+    ? `${ul ? 'முக்கிய அர்க்கானா' : 'Major Arcana'} ${ROMAN[c.id]} · ${astroLine(c.id, ul)}`
+    : `${ul ? 'சிறு அர்க்கானா' : 'Minor Arcana'} · ${SUITS[ci.suit].n[ul]} (${SUITS[ci.suit].el[ul]}) · ${RANKS[ci.rank][ul]}`;
+  const about = ci.major ? MAJOR_DESC[c.id][pl] : `${NUMBER_MEANING[ci.rank][pl]} ${SUIT_DETAIL[ci.suit].theme[pl]}`;
+  const advice = ci.major
+    ? (c.rev ? (ul ? 'தலைகீழாக இருப்பதால், முதலில் தடையைச் சரிசெய்யுங்கள்: ' : 'Reversed, first clear what blocks this: ') + MAJOR_ADVICE[c.id][pl] : MAJOR_ADVICE[c.id][pl])
+    : (c.rev ? SUIT_DETAIL[ci.suit].advRev : SUIT_DETAIL[ci.suit].adv)[pl];
+  const future = (FUTURE_POS[spreadKey] || []).includes(i);
+  const timing = future ? (ci.major ? MAJOR_TIME[pl] : SUIT_DETAIL[ci.suit].time[pl]) : '';
+  return `<article class="tread">
+    <div class="tr-head"><div class="tr-card">${cardFace(c.id, ul, c.rev)}</div>
+      <div><p class="tr-pos">${pos[0][ul]} · <span>${pos[1][ul]}</span></p>
+        <h4>${esc(cardName(c.id, ul))}${c.rev ? ` <span class="badge b-weak">${ul ? 'தலைகீழ்' : 'reversed'}</span>` : ''}</h4>
+        <p class="tr-k">${esc(d.k[pl])}</p><p class="tr-kind">${kind}</p></div></div>
+    <dl class="tr-dl">
+      <dt>${ul ? 'இந்த அட்டை' : 'About this card'}</dt><dd>${esc(about)}</dd>
+      <dt>${ul ? `"${pos[0][1]}" இடத்தில் இதன் பொருள்` : `What it means as "${pos[0][0]}"`}</dt><dd>${esc(meaning)}${c.rev ? `<br><span class="muted small">${esc(REVERSED_NOTE[pl])}</span>` : ''}</dd>
+      <dt>${ul ? 'அறிவுரை' : 'Advice'}</dt><dd>${esc(advice)}</dd>
+      ${timing ? `<dt>${ul ? 'காலம்' : 'Timing'}</dt><dd>${esc(timing)}</dd>` : ''}
+    </dl></article>`;
+}
+
 export function readingHTML(r, ul, pl) {
   const sp = SPREADS[r.spread];
   const a = analyzeDraw(r.spread, r.cards);
+  const n = r.cards.length;
+  const label = (c) => `<b>${esc(cardName(c.id, ul))}${c.rev ? (ul ? ' (தலைகீழ்)' : ' (reversed)') : ''}</b> — ${esc(cardInfo(c.id).data.k[pl])}`;
+  const args = r.cards.map(label);
+  // the key card: a Major Arcana in an outcome position, else the first Major Arcana, else the strongest card
+  const fut = FUTURE_POS[r.spread] || [n - 1];
+  let key = fut.map((i) => i).find((i) => cardInfo(r.cards[i].id).major);
+  if (key === undefined) key = r.cards.findIndex((c) => cardInfo(c.id).major);
+  if (key < 0) key = r.cards.reduce((best, c, i) => (Math.abs(cardValue(c)) > Math.abs(cardValue(r.cards[best])) ? i : best), 0);
+  const kc = r.cards[key], kci = cardInfo(kc.id);
+  const last = r.cards[n - 1], lci = cardInfo(last.id);
+  const finalAdvice = lci.major ? MAJOR_ADVICE[last.id][pl] : (last.rev ? SUIT_DETAIL[lci.suit].advRev : SUIT_DETAIL[lci.suit].adv)[pl];
+  const story = STORY[r.spread] ? tpl(STORY[r.spread][pl], args) : '';
+  const pairs = r.spread === 'celtic' ? `<h4>${ul ? 'அட்டைகளுக்கு இடையிலான தொடர்புகள்' : 'How the cards speak to each other'}</h4>
+    <ul class="plist">${CELTIC_PAIRS.map(([x, y, t]) => `<li><b>${t[ul]}:</b> ${esc(cardName(r.cards[x].id, ul))} (${toneWord(cardValue(r.cards[x]), ul)}) ${ul ? 'மற்றும்' : 'and'} ${esc(cardName(r.cards[y].id, ul))} (${toneWord(cardValue(r.cards[y]), ul)}). ${
+      cardValue(r.cards[y]) > cardValue(r.cards[x]) + 0.4 ? (ul ? 'நிலைமை மேம்படும் திசையில் உள்ளது.' : 'The movement is towards improvement.')
+        : cardValue(r.cards[y]) < cardValue(r.cards[x]) - 0.4 ? (ul ? 'இங்கே கவனம் தேவை; முன்கூட்டியே தயாராகுங்கள்.' : 'Care is needed here; prepare in advance.')
+          : (ul ? 'இரண்டும் ஒரே திசையில் செல்கின்றன.' : 'Both point the same way.')}</li>`).join('')}</ul>` : '';
   const when = new Date(r.at).toLocaleString(ul ? 'ta-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-  const cards = r.cards.map((c, i) => {
-    const d = cardInfo(c.id).data;
-    const pos = sp.pos[i];
-    return `<div class="tread">
-      <div class="tr-card">${cardFace(c.id, ul, c.rev)}</div>
-      <div class="tr-text"><p class="tr-pos">${pos[0][ul]} · <span>${pos[1][ul]}</span></p>
-        <h4>${esc(cardName(c.id, ul))}${c.rev ? ` <span class="badge b-weak">${ul ? 'தலைகீழ்' : 'reversed'}</span>` : ''}</h4>
-        <p class="tr-k">${esc(d.k[pl])}</p>
-        <p>${esc((c.rev ? d.rev : d.up)[pl])}</p></div></div>`;
-  }).join('');
+  const timing = fut.length ? (() => { const fc = r.cards[fut[fut.length - 1]], f = cardInfo(fc.id); return f.major ? MAJOR_TIME[pl] : SUIT_DETAIL[f.suit].time[pl]; })() : '';
   return `<section class="card">
       <h3>${sp.n[ul]}</h3>${r.q ? `<p class="tq">“${esc(r.q)}”</p>` : ''}<p class="muted small">${when}</p></section>
     ${a.answer ? `<section class="card center tans t-${a.answer}"><p class="tans-big">${ANSWER[a.answer][0][ul]}</p><p>${ANSWER[a.answer][1][pl]}</p></section>` : ''}
-    <section class="card">${cards}</section>
-    ${r.cards.length > 1 ? `<section class="card"><h3>${ul ? 'முழு வாசிப்பு — பகுப்பாய்வு' : 'The reading as a whole'}</h3>
+    <section class="card"><h3>${ul ? 'விரிவான கணிப்பு' : 'Your detailed prediction'}</h3>
       <div class="yoga ${a.toneKey === 'good' ? 'good' : a.toneKey === 'hard' ? 'warn' : ''}"><p>${esc(TONE[a.toneKey][pl])}</p></div>
-      ${a.notes.map((k) => `<p>• ${esc(NOTE[k][pl])}</p>`).join('')}
-      <p class="muted small">${ul ? `முக்கிய அர்க்கானா ${a.majors}/${r.cards.length} · தலைகீழ் ${a.reversed} · கோல் ${a.suitCount[0]}, கிண்ணம் ${a.suitCount[1]}, வாள் ${a.suitCount[2]}, நாணயம் ${a.suitCount[3]}` : `Major Arcana ${a.majors}/${r.cards.length} · reversed ${a.reversed} · Wands ${a.suitCount[0]}, Cups ${a.suitCount[1]}, Swords ${a.suitCount[2]}, Pentacles ${a.suitCount[3]}`}</p></section>` : ''}`;
+      ${story ? `<p class="tstory">${story}</p>` : ''}
+      ${pairs}
+      <h4>${ul ? 'முக்கிய அட்டை' : 'The key card'}</h4>
+      <p><b>${esc(cardName(kc.id, ul))}</b>${kc.rev ? (ul ? ' (தலைகீழ்)' : ' (reversed)') : ''} — ${esc((kc.rev ? kci.data.rev : kci.data.up)[pl])}</p>
+      ${a.notes.length ? `<h4>${ul ? 'அட்டைகளின் அமைப்பு சொல்வது' : 'What the pattern of cards shows'}</h4>${a.notes.map((k) => `<p>• ${esc(NOTE[k][pl])}</p>`).join('')}` : ''}
+      ${timing ? `<h4>${ul ? 'காலம்' : 'Timing'}</h4><p>${esc(timing)}</p>` : ''}
+      <h4>${ul ? 'நீங்கள் செய்ய வேண்டியது' : 'What to do'}</h4><p>${esc(finalAdvice)}</p>
+      ${n > 1 ? `<p class="muted small">${ul ? `முக்கிய அர்க்கானா ${a.majors}/${n} · தலைகீழ் ${a.reversed} · கோல் ${a.suitCount[0]}, கிண்ணம் ${a.suitCount[1]}, வாள் ${a.suitCount[2]}, நாணயம் ${a.suitCount[3]}` : `Major Arcana ${a.majors}/${n} · reversed ${a.reversed} · Wands ${a.suitCount[0]}, Cups ${a.suitCount[1]}, Swords ${a.suitCount[2]}, Pentacles ${a.suitCount[3]}`}</p>` : ''}
+    </section>
+    <section class="card"><h3>${ul ? 'ஒவ்வொரு அட்டையின் விளக்கம்' : 'Each card explained'}</h3>${r.cards.map((c, i) => cardDetail(c, i, sp, r.spread, ul, pl)).join('')}</section>`;
 }
 export const TAROT_NOTE = ['Cards are drawn from a fairly shuffled 78-card deck, and each is read with its traditional meaning for its place in the spread. Tarot is a tool for reflection — use it alongside your own judgement, not in place of it.', 'நேர்மையாகக் கலக்கப்பட்ட 78 அட்டைகளிலிருந்து அட்டைகள் எடுக்கப்பட்டு, ஒவ்வொன்றும் அதன் இடத்துக்கான பாரம்பரியப் பொருளுடன் வாசிக்கப்படுகிறது. டாரோ சிந்தனைக்கான ஒரு கருவி — உங்கள் சொந்த முடிவுக்குப் பதிலாக அல்ல, அதனுடன் சேர்த்துப் பயன்படுத்துங்கள்.'];

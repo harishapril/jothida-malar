@@ -161,3 +161,95 @@ export const SPREADS = {
   celtic: { n: ['Celtic Cross (10 cards)', 'செல்டிக் சிலுவை (10 அட்டைகள்)'], d: ['The classic full reading for an important question.', 'முக்கியமான கேள்விக்கான பாரம்பரிய முழு வாசிப்பு.'],
     pos: [[['The heart of the matter', 'விஷயத்தின் மையம்'], ['The present situation', 'இப்போதைய நிலைமை']], [['The challenge', 'சவால்'], ['What crosses you', 'உங்களைத் தடுப்பது']], [['The root', 'அடிப்படை'], ['The deeper cause from the past', 'கடந்த காலத்திலிருந்து வரும் ஆழமான காரணம்']], [['Recent past', 'சமீப காலம்'], ['What is passing away', 'விலகிச் செல்வது']], [['Best outcome', 'சிறந்த சாத்தியம்'], ['What you aim for', 'நீங்கள் இலக்காகக் கொள்வது']], [['Near future', 'அருகிலுள்ள எதிர்காலம்'], ['What comes next', 'அடுத்து வருவது']], [['Yourself', 'நீங்கள்'], ['Your attitude', 'உங்கள் மனநிலை']], [['Surroundings', 'சுற்றுச்சூழல்'], ['Other people and influences', 'பிறரும் வெளித் தாக்கங்களும்']], [['Hopes and fears', 'நம்பிக்கைகளும் பயங்களும்'], ['What you hope for or fear', 'நீங்கள் எதிர்பார்ப்பதும் பயப்படுவதும்']], [['Final outcome', 'இறுதி முடிவு'], ['Where all this leads', 'இவை அனைத்தும் கொண்டு செல்லும் இடம்']]] },
 };
+
+// ---------------------------------------------------------------- detail for the explanations
+// What each Major Arcana card shows and stands for (traditional symbolism), and its advice.
+export const MAJOR_DESC = [
+  ['A young traveller steps toward a cliff edge with a small bag and a white rose, a dog at his heels. He is the soul at the very start of its journey — innocent, open and trusting life.', 'சிறு மூட்டையும் வெள்ளை ரோஜாவுமாக, நாயுடன் ஒரு இளம் பயணி மலை விளிம்பை நோக்கி அடியெடுக்கிறான். பயணத்தின் தொடக்கத்தில் இருக்கும் ஆன்மா — கள்ளமற்ற, திறந்த, வாழ்க்கையை நம்பும் மனம்.'],
+  ['A figure points one hand to the sky and one to the earth, with the four suit symbols on his table. He channels higher power into real results: "as above, so below".', 'ஒரு கை வானையும் மறு கை பூமியையும் சுட்டிக்காட்ட, மேசையில் நான்கு சின்னங்களுடன் ஒருவர் நிற்கிறார். மேலிருந்து வரும் சக்தியை உண்மையான பலனாக மாற்றுபவர்.'],
+  ['A calm priestess sits between a dark and a light pillar, a moon at her feet and a scroll of secret knowledge in her lap. She guards what is hidden and knows without being told.', 'கருப்பு, வெள்ளைத் தூண்களுக்கு இடையே, காலடியில் சந்திரனும் மடியில் ரகசிய ஞானச் சுருளுமாக அமைதியான பூசாரிணி அமர்ந்திருக்கிறாள். மறைந்தவற்றைக் காப்பவள்; சொல்லாமலே அறிபவள்.'],
+  ['A crowned mother sits in a ripe field of grain, surrounded by nature. She is fertility, comfort and the abundance that comes from loving care.', 'பழுத்த கதிர்கள் நிறைந்த வயலில் கிரீடம் அணிந்த தாய் அமர்ந்திருக்கிறாள். வளம், சுகம், அன்பான பராமரிப்பால் வரும் செழிப்பின் வடிவம் அவள்.'],
+  ['A stern king sits on a stone throne carved with rams. He is the father, the law and the structure that keeps a family, business or state secure.', 'ஆட்டுத்தலைகள் செதுக்கிய கல் சிம்மாசனத்தில் கண்டிப்பான அரசன் அமர்ந்திருக்கிறான். குடும்பத்தையோ தொழிலையோ நாட்டையோ பாதுகாக்கும் தந்தை, சட்டம், ஒழுங்கு அவன்.'],
+  ['A spiritual teacher blesses two followers before him. He represents tradition, religion, rituals, marriage ceremonies and learning from a guru.', 'முன்னே நிற்கும் இரு சீடர்களை ஒரு ஆன்மிக குரு ஆசீர்வதிக்கிறார். பாரம்பரியம், மதம், சடங்குகள், திருமணச் சடங்கு, குருவிடம் கற்றல் இவற்றின் அடையாளம்.'],
+  ['Two lovers stand beneath a blessing angel. The card is about true union — and about a choice made from the heart that defines who you are.', 'ஆசீர்வதிக்கும் தேவதையின் கீழ் இரு காதலர்கள் நிற்கின்றனர். உண்மையான இணைவையும், நீங்கள் யார் என்பதைத் தீர்மானிக்கும் இதயபூர்வமான தேர்வையும் இது குறிக்கிறது.'],
+  ['A warrior rides a chariot pulled by one black and one white beast. Victory comes from holding opposing forces together by will, not by reins.', 'ஒரு கருப்பு, ஒரு வெள்ளை விலங்கு இழுக்கும் தேரில் ஒரு வீரன் செல்கிறான். எதிரெதிர் சக்திகளைக் கடிவாளத்தால் அல்ல, மன உறுதியால் ஒன்றாகக் கட்டி வெற்றி பெறுதல்.'],
+  ['A woman gently closes the mouth of a lion. Real strength is calm courage and compassion that tames fear, anger and desire.', 'ஒரு பெண் சிங்கத்தின் வாயை மென்மையாக மூடுகிறாள். உண்மையான வலிமை என்பது பயம், கோபம், ஆசையை அடக்கும் அமைதியான துணிவும் கருணையும்.'],
+  ['An old man stands alone on a mountain, holding up a lantern with a star inside. He seeks truth within and lights the way for others.', 'நட்சத்திரம் ஒளிரும் விளக்கை உயர்த்திப் பிடித்தபடி ஒரு முதியவர் மலையில் தனியாக நிற்கிறார். உள்ளே உண்மையைத் தேடி, பிறருக்கும் வழி காட்டுபவர்.'],
+  ['A great wheel turns in the sky, carrying creatures up and down. Life moves in cycles; what goes down comes up — luck and karma at work.', 'வானில் ஒரு பெரிய சக்கரம் உயிர்களை மேலும் கீழுமாகச் சுழற்றுகிறது. வாழ்க்கை சுழற்சியாக நகர்கிறது; கீழே சென்றது மேலே வரும் — அதிர்ஷ்டமும் கர்மமும் செயல்படுகின்றன.'],
+  ['A judge holds a raised sword and balanced scales. Every action has its result; truth and fairness decide the matter.', 'உயர்த்திய வாளும் சமநிலைத் தராசுமாக ஒரு நீதிபதி. ஒவ்வொரு செயலுக்கும் விளைவு உண்டு; உண்மையும் நியாயமுமே முடிவு செய்யும்.'],
+  ['A man hangs calmly upside down from a tree, a halo around his head. By pausing and surrendering, he sees the world differently and gains wisdom.', 'தலையைச் சுற்றி ஒளிவட்டத்துடன் ஒருவர் மரத்திலிருந்து தலைகீழாக அமைதியாகத் தொங்குகிறார். இடைநிறுத்தி, சரணடைந்து, உலகை வேறு கோணத்தில் பார்த்து ஞானம் பெறுகிறார்.'],
+  ['A rider in armour on a white horse passes, while the sun rises between two towers behind. One chapter ends so a new day can begin — it is change, not doom.', 'கவசம் அணிந்த ஒருவர் வெள்ளைக் குதிரையில் கடந்து செல்ல, பின்னால் இரு கோபுரங்களுக்கு இடையே சூரியன் உதிக்கிறது. புதிய நாள் தொடங்க ஒரு அத்தியாயம் முடிகிறது — இது மாற்றம், அழிவு அல்ல.'],
+  ['An angel pours water between two cups, one foot on land and one in water. Healing comes from patience, moderation and blending opposites.', 'ஒரு கால் நிலத்திலும் ஒரு கால் நீரிலுமாக, ஒரு தேவதை இரு கிண்ணங்களுக்கு இடையே நீரை ஊற்றுகிறது. பொறுமை, மிதம், எதிரெதிர்களை இணைத்தல் மூலம் குணமடைதல்.'],
+  ['Two figures stand chained before a horned being — yet the chains are loose. It shows the hold of desire, fear, debt or habit, and that you can walk free.', 'கொம்புள்ள ஒரு உருவத்தின் முன் இருவர் சங்கிலியால் கட்டப்பட்டு நிற்கின்றனர் — ஆனால் சங்கிலிகள் தளர்வாக உள்ளன. ஆசை, பயம், கடன், பழக்கம் இவற்றின் பிடியையும், நீங்கள் விடுபட முடியும் என்பதையும் காட்டுகிறது.'],
+  ['Lightning strikes a tall tower and its crown falls; people tumble out. False structures collapse suddenly so that truth can be seen.', 'மின்னல் ஒரு உயர்ந்த கோபுரத்தைத் தாக்க, அதன் கிரீடம் விழுகிறது; மக்கள் கீழே விழுகின்றனர். பொய்யான அமைப்புகள் திடீரென இடிந்து உண்மை வெளிப்படுகிறது.'],
+  ['Under a great star, a woman pours water onto the land and into a pool. After the storm comes calm, hope, healing and blessings from above.', 'பெரிய நட்சத்திரத்தின் கீழ் ஒரு பெண் நிலத்திலும் குளத்திலும் நீரை ஊற்றுகிறாள். புயலுக்குப் பின் அமைதி, நம்பிக்கை, குணமடைதல், மேலிருந்து ஆசீர்வாதம்.'],
+  ['A moon shines over a winding path between two towers, a dog and a wolf howling. Things are not as they seem — dreams, fears and hidden matters.', 'இரு கோபுரங்களுக்கு இடையே வளைந்து செல்லும் பாதை மீது சந்திரன் ஒளிர, நாயும் ஓநாயும் ஊளையிடுகின்றன. தோன்றுவது போல் இல்லை — கனவுகள், பயங்கள், மறைந்த விஷயங்கள்.'],
+  ['A bright sun shines on a joyful child riding a white horse. Pure success, health, clarity and happiness — the most positive card of the deck.', 'வெள்ளைக் குதிரையில் மகிழ்ச்சியாகச் சவாரி செய்யும் குழந்தை மீது பிரகாசமான சூரியன் ஒளிர்கிறது. தூய வெற்றி, ஆரோக்கியம், தெளிவு, மகிழ்ச்சி — அட்டைகளில் மிக நேர்மறையானது.'],
+  ['An angel sounds a trumpet and people rise up to answer the call. A moment of awakening, reckoning and rebirth into a higher purpose.', 'ஒரு தேவதை எக்காளம் ஊத, மக்கள் எழுந்து அழைப்புக்குப் பதில் அளிக்கின்றனர். விழிப்பு, கணக்குத் தீர்த்தல், உயர்ந்த நோக்கத்தில் மறுபிறப்பின் தருணம்.'],
+  ['A dancer floats inside a victory wreath, with the four living creatures in the corners. Wholeness, success and the completion of a great cycle.', 'வெற்றி மாலைக்குள் ஒரு நடனமாது மிதக்கிறாள்; நான்கு மூலைகளிலும் நான்கு உயிர்கள். முழுமை, வெற்றி, ஒரு பெரிய சுழற்சியின் நிறைவு.'],
+];
+export const MAJOR_ADVICE = [
+  ['Take the first step; do not wait to have every answer.', 'முதல் அடியை எடுங்கள்; எல்லா பதில்களும் கிடைக்கும் வரை காத்திருக்க வேண்டாம்.'],
+  ['Use your skills deliberately — plan, then act with full focus.', 'உங்கள் திறமைகளைத் திட்டமிட்டுப் பயன்படுத்துங்கள் — திட்டமிட்டு, முழுக் கவனத்துடன் செயல்படுங்கள்.'],
+  ['Be quiet, observe and trust what your inner voice tells you.', 'அமைதியாகக் கவனித்து, உள்ளுணர்வு சொல்வதை நம்புங்கள்.'],
+  ['Nurture what you want to grow — with care, patience and love.', 'வளர வேண்டியதை அக்கறை, பொறுமை, அன்புடன் பேணுங்கள்.'],
+  ['Create order: set rules, a budget and a clear plan, and keep to them.', 'ஒழுங்கை உருவாக்குங்கள்: விதிகள், வரவுசெலவுத் திட்டம், தெளிவான திட்டம் வகுத்து அவற்றில் நிலைத்திருங்கள்.'],
+  ['Seek advice from elders or a trusted teacher; respect the proper way.', 'பெரியோர் அல்லது நம்பகமான ஆசிரியரின் ஆலோசனை பெறுங்கள்; முறையான வழியை மதியுங்கள்.'],
+  ['Choose with your heart and your values together.', 'மனதையும் நெறிகளையும் சேர்த்துத் தேர்ந்தெடுங்கள்.'],
+  ['Stay disciplined and focused on the goal; do not let emotions pull you off course.', 'ஒழுக்கமும் இலக்கில் கவனமும் தேவை; உணர்ச்சிகள் உங்களைத் திசை திருப்ப விடாதீர்கள்.'],
+  ['Be gentle but firm; patience will win where force fails.', 'மென்மையாக ஆனால் உறுதியாக இருங்கள்; வலுக்கட்டாயம் தோற்கும் இடத்தில் பொறுமை வெல்லும்.'],
+  ['Take time alone to think before deciding.', 'முடிவெடுக்கும் முன் தனியாகச் சிந்திக்க நேரம் எடுங்கள்.'],
+  ['Go with the change; prepare to use the opportunity when it comes.', 'மாற்றத்துடன் செல்லுங்கள்; வாய்ப்பு வரும்போது பயன்படுத்தத் தயாராக இருங்கள்.'],
+  ['Act honestly and keep proper records; fairness will protect you.', 'நேர்மையாகச் செயல்பட்டு முறையான ஆவணங்களை வைத்திருங்கள்; நியாயம் உங்களைக் காக்கும்.'],
+  ['Pause, let go of control and look at it from another angle.', 'இடைநிறுத்தி, கட்டுப்பாட்டை விட்டு, வேறு கோணத்தில் பாருங்கள்.'],
+  ['Let the old go completely so the new can come.', 'புதியது வர, பழையதை முழுமையாக விட்டுவிடுங்கள்.'],
+  ['Find the middle path; avoid extremes and be patient.', 'நடுவழியைக் கண்டறியுங்கள்; எல்லை மீறல்களைத் தவிர்த்து பொறுமையாக இருங்கள்.'],
+  ['Name what controls you — then loosen its grip, one step at a time.', 'உங்களைக் கட்டுப்படுத்துவது எது என்று அடையாளம் கண்டு, படிப்படியாக அதன் பிடியைத் தளர்த்துங்கள்.'],
+  ['Do not cling to what is collapsing; rebuild on truth.', 'இடிந்து விழுவதைப் பற்றிக்கொள்ளாதீர்கள்; உண்மையின் மீது மீண்டும் கட்டுங்கள்.'],
+  ['Keep faith and keep going; healing is already under way.', 'நம்பிக்கையுடன் தொடருங்கள்; குணமடைதல் ஏற்கனவே தொடங்கிவிட்டது.'],
+  ['Do not decide in confusion; wait for facts and trust only what is proven.', 'குழப்பத்தில் முடிவெடுக்காதீர்கள்; உண்மைகளுக்காகக் காத்திருந்து நிரூபிக்கப்பட்டதை மட்டுமே நம்புங்கள்.'],
+  ['Be open, confident and generous — this is your time to shine.', 'திறந்த மனதுடன், தன்னம்பிக்கையுடன், தாராளமாக இருங்கள் — இது நீங்கள் ஒளிரும் நேரம்.'],
+  ['Forgive the past, learn its lesson and answer the call to rise.', 'கடந்ததை மன்னித்து, அதன் பாடத்தைக் கற்று, எழுச்சிக்கான அழைப்பை ஏற்றுக்கொள்ளுங்கள்.'],
+  ['Complete what you started and celebrate before the next cycle.', 'தொடங்கியதை முடித்து, அடுத்த சுழற்சிக்கு முன் கொண்டாடுங்கள்.'],
+];
+// traditional astrological links of the Major Arcana: ['rasi', index] / ['graha', planet id] / ['el', element index into ELEMENTS]
+export const MAJOR_ASTRO = [['el', 2], ['graha', 3], ['graha', 1], ['graha', 5], ['rasi', 0], ['rasi', 1], ['rasi', 2], ['rasi', 3], ['rasi', 4], ['rasi', 5], ['graha', 4], ['rasi', 6], ['el', 1], ['rasi', 7], ['rasi', 8], ['rasi', 9], ['graha', 2], ['rasi', 10], ['rasi', 11], ['graha', 0], ['el', 0], ['graha', 6]];
+export const ELEMENTS = [['Fire', 'நெருப்பு'], ['Water', 'நீர்'], ['Air', 'காற்று'], ['Earth', 'நிலம்']];
+
+// Minor Arcana: meaning of the number (or court rank), the suit, its advice and its traditional timing
+export const NUMBER_MEANING = [
+  ['Aces are pure beginnings — the seed of everything the suit stands for.', 'ஏஸ் தூய தொடக்கம் — அந்த வகை குறிக்கும் எல்லாவற்றின் விதை.'],
+  ['Twos are about balance, partnership and choices between two things.', 'இரண்டு சமநிலை, கூட்டு, இரண்டுக்கு இடையிலான தேர்வைக் குறிக்கும்.'],
+  ['Threes show growth, teamwork and the first results.', 'மூன்று வளர்ச்சி, குழுப்பணி, முதல் பலன்களைக் காட்டும்.'],
+  ['Fours bring stability, rest and firm foundations.', 'நான்கு நிலைத்தன்மை, ஓய்வு, உறுதியான அடித்தளம் தரும்.'],
+  ['Fives bring challenge, conflict or loss that forces change.', 'ஐந்து மாற்றத்தைக் கட்டாயப்படுத்தும் சவால், மோதல் அல்லது இழப்பைக் கொண்டுவரும்.'],
+  ['Sixes bring harmony, help and recovery after difficulty.', 'ஆறு கஷ்டத்துக்குப் பின் ஒற்றுமை, உதவி, மீட்சியைத் தரும்.'],
+  ['Sevens are tests — reflection, patience and standing firm.', 'ஏழு சோதனைகள் — சிந்தனை, பொறுமை, உறுதியாக நிற்றல்.'],
+  ['Eights show movement, effort and mastery through practice.', 'எட்டு இயக்கம், முயற்சி, பயிற்சியால் வரும் திறமையைக் காட்டும்.'],
+  ['Nines are nearly complete — the result is close, with one last stage.', 'ஒன்பது கிட்டத்தட்ட நிறைவு — பலன் அருகில், இன்னும் ஒரு கட்டம் மட்டும்.'],
+  ['Tens are completion — a cycle ends in its fullest form, good or heavy.', 'பத்து நிறைவு — ஒரு சுழற்சி முழு வடிவில் முடிகிறது, நல்லதாகவோ சுமையாகவோ.'],
+  ['Pages are messengers and students — news, learning and a young person.', 'சேவகன் தூதுவனும் மாணவனும் — செய்தி, கற்றல், ஓர் இளைஞர்.'],
+  ['Knights are action and movement — they carry the suit\'s energy forward, sometimes too fast.', 'வீரன் செயலும் இயக்கமும் — அந்த வகையின் ஆற்றலை முன்னோக்கிச் செலுத்துவான், சில நேரம் அதிவேகமாக.'],
+  ['Queens are inner mastery — nurturing, understanding and quiet influence. Often a woman.', 'ராணி உள் திறமை — பேணுதல், புரிதல், அமைதியான செல்வாக்கு. பெரும்பாலும் ஒரு பெண்.'],
+  ['Kings are outer mastery — authority, responsibility and control. Often a man in charge.', 'ராஜா வெளித் திறமை — அதிகாரம், பொறுப்பு, கட்டுப்பாடு. பெரும்பாலும் பொறுப்பில் உள்ள ஓர் ஆண்.'],
+];
+export const SUIT_DETAIL = [
+  { theme: ['Wands belong to Fire: drive, ambition, creativity, career and the will to act.', 'கோல்கள் நெருப்புக்குரியவை: உந்துதல், லட்சியம், படைப்பாற்றல், தொழில், செயல்படும் விருப்பம்.'],
+    adv: ['Act with enthusiasm, but finish what you start.', 'உற்சாகத்துடன் செயல்படுங்கள், ஆனால் தொடங்கியதை முடியுங்கள்.'],
+    advRev: ['Cool down, rest and redirect your energy before pushing again.', 'சற்று ஆறி, ஓய்வெடுத்து, மீண்டும் முயலும் முன் ஆற்றலைச் சரியான திசையில் செலுத்துங்கள்.'],
+    time: ['Wands move quickly — things tend to happen within weeks.', 'கோல்கள் வேகமானவை — பொதுவாக சில வாரங்களுக்குள் நடக்கும்.'] },
+  { theme: ['Cups belong to Water: love, emotions, relationships, family and intuition.', 'கிண்ணங்கள் நீருக்குரியவை: காதல், உணர்வுகள், உறவுகள், குடும்பம், உள்ளுணர்வு.'],
+    adv: ['Follow your heart and open up to the people who matter.', 'மனதைப் பின்பற்றி முக்கியமானவர்களிடம் மனம் திறங்கள்.'],
+    advRev: ['Look after your feelings honestly; do not hide or over-react.', 'உங்கள் உணர்வுகளை நேர்மையாகக் கவனியுங்கள்; மறைக்கவோ அளவுக்கு மீறி எதிர்வினையாற்றவோ வேண்டாம்.'],
+    time: ['Cups unfold over months, as feelings grow.', 'கிண்ணங்கள் உணர்வுகள் வளர வளர மாதங்களில் விரியும்.'] },
+  { theme: ['Swords belong to Air: thoughts, words, decisions, conflict and truth.', 'வாள்கள் காற்றுக்குரியவை: எண்ணங்கள், சொற்கள், முடிவுகள், மோதல், உண்மை.'],
+    adv: ['Think clearly, speak honestly and decide.', 'தெளிவாகச் சிந்தித்து, நேர்மையாகப் பேசி, முடிவெடுங்கள்.'],
+    advRev: ['Calm the worrying mind; facts are kinder than fears.', 'கவலைப்படும் மனதை அமைதிப்படுத்துங்கள்; பயங்களைவிட உண்மைகள் மென்மையானவை.'],
+    time: ['Swords are swift — events can come within days, sometimes suddenly.', 'வாள்கள் விரைவானவை — சில நாட்களிலேயே, சில நேரம் திடீரென நிகழலாம்.'] },
+  { theme: ['Pentacles belong to Earth: money, work, property, health and the practical world.', 'நாணயங்கள் நிலத்துக்குரியவை: பணம், வேலை, சொத்து, உடல்நலம், நடைமுறை உலகம்.'],
+    adv: ['Be practical and patient; steady effort builds lasting security.', 'நடைமுறையாகவும் பொறுமையாகவும் இருங்கள்; தொடர் முயற்சி நீடித்த பாதுகாப்பை உருவாக்கும்.'],
+    advRev: ['Review your money and priorities; fix the basics first.', 'உங்கள் பணத்தையும் முன்னுரிமைகளையும் மறுபரிசீலனை செய்யுங்கள்; அடிப்படைகளை முதலில் சரிசெய்யுங்கள்.'],
+    time: ['Pentacles are slow and sure — results build over months to a year.', 'நாணயங்கள் மெதுவாகவும் உறுதியாகவும் — பலன்கள் மாதங்கள் முதல் ஓராண்டு வரை உருவாகும்.'] },
+];
+export const MAJOR_TIME = ['Major Arcana timing depends on bigger forces — it comes when the time is ripe, often as a turning point.', 'முக்கிய அர்க்கானாவின் காலம் பெரிய சக்திகளைப் பொறுத்தது — நேரம் கனியும்போது, பெரும்பாலும் ஒரு திருப்புமுனையாக வரும்.'];
+export const REVERSED_NOTE = ['Reversed, the card\'s energy is blocked, delayed or turned inward — the lesson is still there, but it asks for inner work first.', 'தலைகீழாக வந்தால் அட்டையின் ஆற்றல் தடைப்பட்டோ, தாமதமாகியோ, உள்நோக்கித் திரும்பியோ இருக்கும் — பாடம் இருக்கிறது, ஆனால் முதலில் உள் முயற்சி தேவை.'];
